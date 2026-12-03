@@ -114,7 +114,8 @@ export default function MenuOverlay({
 
     if (REDUCED) {
       rows.forEach((r) => {
-        gsap.set(r.querySelectorAll(".mrow-title .mc"), { yPercent: 0 });
+        gsap.set(r.querySelectorAll(".mrow-title .m-split > .mc"), { yPercent: 0 });
+        gsap.set(r.querySelectorAll(".m-split-red .mc"), { yPercent: 115 });
         gsap.set(r.querySelectorAll(".mrow-imgs .mcell"), { opacity: 1, scale: 1 });
       });
       gsap.set(headItems, { opacity: 1, y: 0 });
@@ -132,7 +133,7 @@ export default function MenuOverlay({
       0.05
     );
     rows.forEach((r, i) => {
-      const chars = r.querySelectorAll(".mrow-title .mc");
+      const chars = r.querySelectorAll(".mrow-title .m-split > .mc");
       const cells = r.querySelectorAll(".mrow-imgs .mcell");
       const base = 0.1 + i * 0.12;
       tl.fromTo(
@@ -174,7 +175,7 @@ export default function MenuOverlay({
         return;
       }
       root.classList.remove("mo-out");
-      gsap.set(root.querySelectorAll(".mrow-title .mc"), { yPercent: 0 });
+      gsap.set(root.querySelectorAll(".mrow-title .m-split > .mc"), { yPercent: 0 });
       gsap.set(root.querySelectorAll(".m-split-red .mc"), { yPercent: 115 });
       gsap.set(root.querySelectorAll(".mrow-imgs .mcell"), { opacity: 0, scale: 0.94 });
       gsap.set(root.querySelectorAll(".mo-head > *"), { opacity: 0, y: 14 });
@@ -199,7 +200,7 @@ export default function MenuOverlay({
     }
 
     const tl = gsap.timeline();
-    tl.to(root.querySelectorAll(".mrow-title .mc"), {
+    tl.to(root.querySelectorAll(".mrow-title .m-split > .mc"), {
       yPercent: 112,
       duration: 0.4,
       ease: "power2.in",
@@ -231,7 +232,7 @@ export default function MenuOverlay({
       row._tl.kill();
       row._tl = null;
     }
-    const chars = row.querySelectorAll(".mrow-title .mc");
+    const chars = row.querySelectorAll(".mrow-title .m-split > .mc");
     const reds = row.querySelectorAll(".m-split-red .mc");
     const tl = gsap.timeline({ paused: true });
     tl.to(chars, { duration: 0.45, ease: "power2.in", yPercent: -115, stagger: 0.016 }, 0)
