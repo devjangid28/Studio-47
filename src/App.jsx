@@ -1,23 +1,21 @@
 import { useCallback, useEffect, useState } from "react";
 import Header from "./components/Header.jsx";
-import FooterBar from "./components/FooterBar.jsx";
 import Hero from "./components/Hero.jsx";
 import MenuOverlay from "./components/MenuOverlay.jsx";
-import Galleries from "./components/Galleries.jsx";
-import Stories from "./components/Stories.jsx";
-import About from "./components/About.jsx";
-import Pricing from "./components/Pricing.jsx";
-import Contact from "./components/Contact.jsx";
 import Lightbox from "./components/Lightbox.jsx";
-import Modal from "./components/Modal.jsx";
-import { CATEGORIES } from "./data/content.js";
+import WeddingsPage from "./components/WeddingsPage.jsx";
+
+function hashView() {
+  return typeof window !== "undefined" && window.location.hash === "#weddings"
+    ? "weddings"
+    : "home";
+}
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuPreview, setMenuPreview] = useState(null);
-  const [galleryFilter, setGalleryFilter] = useState(CATEGORIES[0].key);
+  const [view, setView] = useState(hashView);
   const [lightbox, setLightbox] = useState(null);
-  const [modal, setModal] = useState(null);
   const [activeSection, setActiveSection] = useState("home");
 
   const scrollTo = useCallback((id) => {
@@ -25,14 +23,58 @@ export default function App() {
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   }, []);
 
+  const clearHash = useCallback(() => {
+    if (window.location.hash) {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+  }, []);
+
+  useEffect(() => {
+    const onHash = () => setView(hashView());
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [view]);
+
   const openGallery = useCallback(
     (key) => {
-      setGalleryFilter(key);
       setMenuOpen(false);
       setMenuPreview(null);
-      setTimeout(() => scrollTo("galleries"), 60);
+
+      if (key === "weddings") {
+        if (window.location.hash !== "#weddings") {
+          window.location.hash = "weddings";
+        } else {
+          setView("weddings");
+        }
+        return;
+      }
+
+      if (view !== "home") {
+        clearHash();
+        setView("home");
+        setTimeout(() => scrollTo("galleries"), 60);
+      } else {
+        setTimeout(() => scrollTo("galleries"), 60);
+      }
     },
-    [scrollTo]
+    [view, scrollTo, clearHash]
+  );
+
+  const navigateHome = useCallback(
+    (id) => {
+      setMenuOpen(false);
+      setMenuPreview(null);
+      if (view !== "home") {
+        clearHash();
+        setView("home");
+      }
+      if (id) setTimeout(() => scrollTo(id), 60);
+    },
+    [view, scrollTo, clearHash]
   );
 
   const openLightbox = useCallback((items, index) => {
@@ -52,27 +94,26 @@ export default function App() {
     []
   );
 
-  /* Escape closes the top layer first: lightbox → grid → menu → modal */
+  /* Escape closes the top layer first: lightbox → grid → menu */
   useEffect(() => {
     const onKey = (e) => {
       if (e.key !== "Escape") return;
       if (lightbox) setLightbox(null);
       else if (menuPreview) setMenuPreview(null);
       else if (menuOpen) setMenuOpen(false);
-      else if (modal) setModal(null);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [lightbox, menuPreview, menuOpen, modal]);
+  }, [lightbox, menuPreview, menuOpen]);
 
   /* Lock page scroll while any overlay is open */
   useEffect(() => {
-    const locked = menuOpen || lightbox || modal;
+    const locked = menuOpen || lightbox;
     document.body.style.overflow = locked ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [menuOpen, lightbox, modal]);
+  }, [menuOpen, lightbox]);
 
   /* Highlight current section while scrolling */
   useEffect(() => {
@@ -101,25 +142,18 @@ export default function App() {
       />
 
       <main>
-        <Hero
-          menuOpen={menuOpen}
-          onSelect={openGallery}
-          onNavigate={scrollTo}
-        />
-
-        <Galleries
-          filter={galleryFilter}
-          setFilter={setGalleryFilter}
-          onOpenLightbox={openLightbox}
-        />
-
-        <Stories onOpenLightbox={openLightbox} />
-
-        <About />
-
-        <Pricing onNavigate={scrollTo} />
-
-        <Contact onNavigate={scrollTo} />
+        {view === "weddings" ? (
+          <WeddingsPage
+            onNavigate={navigateHome}
+            onOpenLightbox={openLightbox}
+          />
+        ) : (
+          <Hero
+            menuOpen={menuOpen}
+            onSelect={openGallery}
+            onNavigate={scrollTo}
+          />
+        )}
       </main>
 
       <MenuOverlay
@@ -140,10 +174,6 @@ export default function App() {
           onNav={navLb}
         />
       )}
-
-      <Modal kind={modal} onClose={() => setModal(null)} />
-
-      <FooterBar onOpenModal={setModal} />
 
       <div className="grain" aria-hidden="true" />
     </div>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ethan W. — Unscripted by design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;1,300;1,500&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lab: 12px;
+    --lab-nav: 13px;
+    --red: #9b1120;
+    --label: #9a8f7c;
+    --cream: #efede4;
+    --ink: #241a10;
+    --lap-vh: 1vh;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: auto; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  .lab {
+    text-transform: uppercase;
+    letter-spacing: .18em;
+    font-size: var(--lab);
+    color: var(--label);
+    font-weight: 500;
+  }
+
+  .filler { display: flex; align-items: center; justify-content: center; padding: 0 6vw; }
+  .filler-top { height: 170vh; }
+  .filler-bottom { height: 170vh; }
+  .filler-inner { text-align: center; max-width: 680px; }
+  .filler h2 {
+    font-family: "Cormorant", serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(36px, 4.5vw, 64px);
+    line-height: 1.1;
+  }
+  .filler p {
+    margin-top: 2rem;
+    color: var(--label);
+    font-size: 13px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+
+  .block-wrapper { height: 100vh; }
+  .content__more {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    margin-top: 2vw;
+    cursor: pointer;
+  }
+  .cmore-line {
+    width: 1px;
+    height: 55px;
+    background: linear-gradient(to bottom,
+      rgba(154,143,124,0), rgba(154,143,124,.9) 42%, rgba(154,143,124,.9) 58%, rgba(154,143,124,0));
+  }
+
+  .site-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 76px;
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.6vw;
+  }
+  .header-group { display: flex; align-items: center; gap: 20px; }
+  .burger { display: flex; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: 0; }
+  .burger span { display: block; width: 22px; height: 1.5px; background: var(--ink); border-radius: 2px; }
+  .menu-word { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
+  .home-icn { display: flex; cursor: pointer; }
+  .home-icn svg { display: block; }
+  .site-logo {
+    font-family: "Cormorant", serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(26px, 2.4vw, 34px);
+    line-height: 1;
+    letter-spacing: .01em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .site-logo .dot { color: var(--red); }
+  .header-nav { display: flex; align-items: center; gap: 26px; }
+  .header-link {
+    font-size: 12px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    padding: 6px 0;
+    position: relative;
+  }
+  .header-link::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 1px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .35s ease;
+  }
+  .header-link:hover::after { transform: scaleX(1); }
+  .btn-inquire {
+    border: 1px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    padding: 13px 24px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background .3s ease, color .3s ease;
+  }
+  .btn-inquire:hover { background: var(--ink); color: var(--cream); }
+
+  .nav-pill {
+    position: fixed;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 80;
+    width: 154px;
+    padding: 12px 18px;
+    border-radius: 28px;
+    background: rgba(245,242,233,.85);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 24px 60px rgba(36,26,16,.16), 0 8px 24px rgba(36,26,16,.1);
+  }
+  .pill-row { display: flex; align-items: center; gap: 12px; height: 35px; }
+  .pill-dash {
+    flex: none;
+    width: 14px;
+    height: 1.5px;
+    background: var(--label);
+    border-radius: 2px;
+    transition: width .35s ease, background .35s ease;
+  }
+  .pill-label {
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--label);
+    white-space: nowrap;
+    transition: color .35s ease;
+  }
+  .pill-row.active .pill-dash { width: 28px; background: var(--red); }
+  .pill-row.active .pill-label { color: var(--red); }
+
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-group">
+    <button class="burger" aria-label="Menu" type="button"><span></span><span></span></button>
+    <span class="menu-word">Menu</span>
+    <a class="home-icn" href="#" aria-label="Home">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#241a10" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5 12 3l9 7.5V21h-6v-6h-6v6H3z"/>
+      </svg>
+    </a>
+  </div>
+  <a class="site-logo" href="#">Ethan W<span class="dot">.</span></a>
+  <nav class="header-nav">
+    <a class="header-link" href="#">About</a>
+    <a class="header-link" href="#">Pricing</a>
+    <a class="header-link" href="#">Sign in</a>
+    <button class="btn-inquire" type="button">Inquire</button>
+  </nav>
+</header>
+
+<nav class="nav-pill" aria-label="Sections">
+  <div class="pill-row active"><span class="pill-dash"></span><span class="pill-label">The day</span></div>
+  <div class="pill-row"><span class="pill-dash"></span><span class="pill-label">Portraits</span></div>
+  <div class="pill-row"><span class="pill-dash"></span><span class="pill-label">The party</span></div>
+  <div class="pill-row"><span class="pill-dash"></span><span class="pill-label">Stories</span></div>
+  <div class="pill-row"><span class="pill-dash"></span><span class="pill-label">Reviews</span></div>
+</nav>
+
+<section class="filler filler-top">
+  <div class="filler-inner">
+    <h2>What happens when<br>nobody&rsquo;s looking.</h2>
+    <p>Scroll &mdash; the gallery appears</p>
+  </div>
+</section>
+
+<section class="block-main" style="height:425vh; position:relative;">
+  <div class="block-wrapper" style="position:sticky; top:0; padding:0 1.7vw; overflow:hidden; will-change:transform;">
+    <div class="content" style="position:relative; display:flex; flex-direction:column; justify-content:center; align-items:center; width:100%; height:100vh; text-align:center; z-index:1;">
+      <div class="content-title content__title lab" style="font-size:var(--lab); color:#9a8f7c;">Unscripted by design</div>
+      <p class="content-desc content__description" style="width:min(46vw,720px); margin-top:1.7vw; font-family:Cormorant,serif; font-style:italic; font-weight:300; font-size:clamp(20px,min(2.4vw,calc(3.1*var(--lap-vh))),29px); line-height:1.55; color:#241a10; text-wrap:pretty;">Most of your day will happen without direction, so we photograph it that way. Close when it counts. Out of sight when the moment is yours. The portraits are the only part that's staged, and even those keep moving so they feel like something you lived rather than something you posed for.</p>
+      <div class="content__more" aria-hidden="true">
+        <span class="cmore-line"></span>
+        <span class="lab" style="font-size:var(--lab-nav); color:#9a8f7c;">Scroll</span>
+      </div>
+    </div>
+    <div class="gallery-abs" style="position:absolute; top:50%; left:50%; transform:translate3d(-50%,-50%,0); width:51.1vw;">
+      <div class="gallery-grid" style="display:grid; grid-template-columns:repeat(3,1fr); gap:2.78vw 2.22vw; will-change:transform;">
+        <div class="gg-col-item" style="width:100%; aspect-ratio:1/1; will-change:transform;">
+          <div class="gg-col-img" style="width:100%; height:100%; background-size:cover; background-position:center; background-color:#ddd8cc; background-image:url('https://imagedelivery.net/_XdB7bWYK-JWmUTR66I7hQ/wedmain/dsc08332/w=1100,q=85,f=auto,fit=scale-down')"></div>
+        </div>
+        <div class="gg-col-item" style="width:100%; aspect-ratio:1/1; will-change:transform;">
+          <div class="gg-col-img" style="width:100%; height:100%; background-size:cover; background-position:center; background-color:#ddd8cc; background-image:url('https://imagedelivery.net/_XdB7bWYK-JWmUTR66I7hQ/wedmain/dsc00729/w=1100,q=85,f=auto,fit=scale-down')"></div>
+        </div>
+        <div class="gg-col-item" style="width:100%; aspect-ratio:1/1; will-change:transform;">
+          <div class="gg-col-img" style="width:100%; height:100%; background-size:cover; background-position:center; background-color:#ddd8cc; background-image:url('https://imagedelivery.net/_XdB7bWYK-JWmUTR66I7hQ/wedmain/dsc-32/w=1100,q=85,f=auto,fit=scale-down')"></div>
+        </div>
+        <div class="gg-col-item" style="width:100%; aspect-ratio:1/1; will-change:transform;">
+          <div class="gg-col-img" style="width:100%; height:100%; background-size:cover; background-position:center; background-color:#ddd8cc; background-image:url('https://imagedelivery.net/_XdB7bWYK-JWmUTR66I7hQ/wedmain/dsc-38/w=1100,q=85,f=auto,fit=scale-down')"></div>
+        </div>
+        <div class="gg-col-item" style="width:100%; aspect-ratio:1/1; will-change:transform;">
+          <div class="gg-col-img" style="width:100%; height:100%; background-size:cover; background-position:center; background-color:#ddd8cc; background-image:url('https://imagedelivery.net/_XdB7bWYK-JWmUTR66I7hQ/wedmain/dsc00445/w=1100,q=85,f=auto,fit=scale-down')"></div>
+        </div>
+        <div class="gg-col-item" style="width:100%; aspect-ratio:1/1; will-change:transform;">
+          <div class="gg-col-img" style="width:100%; height:100%; background-size:cover; background-position:center; background-color:#ddd8cc; background-image:url('https://imagedelivery.net/_XdB7bWYK-JWmUTR66I7hQ/wedmain/dsc09294/w=1100,q=85,f=auto,fit=scale-down')"></div>
+        </div>
+        <div class="gg-col-item" style="width:100%; aspect-ratio:1/1; will-change:transform;">
+          <div class="gg-col-img" style="width:100%; height:100%; background-size:cover; background-position:center; background-color:#ddd8cc; background-image:url('https://imagedelivery.net/_XdB7bWYK-JWmUTR66I7hQ/wedmain/dsc00605/w=1100,q=85,f=auto,fit=scale-down')"></div>
+        </div>
+        <div class="gg-col-item" style="width:100%; aspect-ratio:1/1; will-change:transform;">
+          <div class="gg-col-img" style="width:100%; height:100%; background-size:cover; background-position:center; background-color:#ddd8cc; background-image:url('https://imagedelivery.net/_XdB7bWYK-JWmUTR66I7hQ/wedmain/dsc06753/w=1100,q=85,f=auto,fit=scale-down')"></div>
+        </div>
+        <div class="gg-col-item" style="width:100%; aspect-ratio:1/1; will-change:transform;">
+          <div class="gg-col-img" style="width:100%; height:100%; background-size:cover; background-position:center; background-color:#ddd8cc; background-image:url('https://imagedelivery.net/_XdB7bWYK-JWmUTR66I7hQ/wedmain/dsc06302/w=1100,q=85,f=auto,fit=scale-down')"></div>
+        </div>
+        <div class="gg-col-item" style="width:100%; aspect-ratio:1/1; will-change:transform;">
+          <div class="gg-col-img" style="width:100%; height:100%; background-size:cover; background-position:center; background-color:#ddd8cc; background-image:url('https://imagedelivery.net/_XdB7bWYK-JWmUTR66I7hQ/wedmain/dsc03654/w=1100,q=85,f=auto,fit=scale-down')"></div>
+        </div>
+        <div class="gg-col-item" style="width:100%; aspect-ratio:1/1; will-change:transform;">
+          <div class="gg-col-img" style="width:100%; height:100%; background-size:cover; background-position:center; background-color:#ddd8cc; background-image:url('https://imagedelivery.net/_XdB7bWYK-JWmUTR66I7hQ/wedmain/dsc06495/w=1100,q=85,f=auto,fit=scale-down')"></div>
+        </div>
+        <div class="gg-col-item" style="width:100%; aspect-ratio:1/1; will-change:transform;">
+          <div class="gg-col-img" style="width:100%; height:100%; background-size:cover; background-position:center; background-color:#ddd8cc; background-image:url('https://imagedelivery.net/_XdB7bWYK-JWmUTR66I7hQ/wedmain/dsc07186/w=1100,q=85,f=auto,fit=scale-down')"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="filler filler-bottom">
+  <div class="filler-inner">
+    <h2>The day, as it happened.</h2>
+    <p>Keep scrolling</p>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+(function () {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+
+  let lenis = null;
+  if (!reduce) {
+    lenis = new Lenis({ lerp: 0.08, wheelMultiplier: 1.4 });
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  function initBurst() {
+    const section = document.querySelector(".block-main");
+    if (!section || reduce) return;
+
+    const wrapper = section.querySelector(".block-wrapper");
+    const title   = section.querySelector(".content__title");
+    const desc    = section.querySelector(".content__description");
+    const more    = section.querySelector(".content__more");
+    const grid    = section.querySelector(".gallery-grid");
+    const items   = [...section.querySelectorAll(".gg-col-item")];
+
+    function build() {
+      const fade = more ? [desc, more] : desc;
+      gsap.set(fade, { opacity: 0, pointerEvents: "none" });
+
+      const fullH = el => el.offsetHeight + parseFloat(getComputedStyle(el).marginTop || "0");
+      const textH = fullH(desc) + (more ? fullH(more) : 0);
+      gsap.set(title, { y: textH / 2 });
+
+      const cols = [[], [], []];
+      items.forEach((el, i) => cols[i % 3].push(el));
+
+      gsap.from(wrapper, { yPercent: -100, ease: "none",
+        scrollTrigger: { trigger: section, start: "top bottom", end: "top top", scrub: true } });
+
+      gsap.from(title, { opacity: 0, duration: 0.7, ease: "power1.out",
+        scrollTrigger: { trigger: section, start: "top 57%", toggleActions: "play none none reset" } });
+
+      function buildReveal() {
+        const tl = gsap.timeline();
+        const vh = window.innerHeight;
+        const dist = vh - (vh - grid.offsetHeight) / 2;
+        cols.forEach((col, ci) => {
+          const fromAbove = ci % 2 === 0;
+          tl.from(col, { y: dist * (fromAbove ? -1 : 1),
+            stagger: { each: 0.06, from: fromAbove ? "end" : "start" },
+            ease: "power1.inOut" }, 0);
+        });
+        return tl;
+      }
+
+      function buildBurst() {
+        const mobile = matchMedia("(max-width: 860px)").matches;
+        const scale = mobile ? 3 : 2.05;
+        let yPct = mobile ? 90 : 40;
+        if (!mobile && matchMedia("(min-width: 1025px) and (max-height: 940px) and (pointer: fine)").matches) {
+          const tileH  = cols[1][0].offsetHeight;
+          const rowGap = parseFloat(getComputedStyle(grid).rowGap) || 0;
+          const f = ((title.offsetHeight + textH + 2 * 0.076 * window.innerHeight) / scale - rowGap) / (2 * tileH) * 100;
+          yPct = Math.max(40, f);
+        }
+        const tl = gsap.timeline({ defaults: { duration: 1, ease: "power3.inOut" } });
+        tl.to(grid, { scale });
+        tl.to(cols[0], { xPercent: -40 }, "<");
+        tl.to(cols[2], { xPercent:  40 }, "<");
+        tl.to(cols[1], { yPercent: i => (i < Math.floor(cols[1].length / 2) ? -1 : 1) * yPct,
+                         duration: 0.5, ease: "power1.inOut" }, "-=0.5");
+        return tl;
+      }
+
+      function revealText(show) {
+        gsap.timeline({ defaults: { overwrite: "auto" } })
+          .to(title, { y: show ? 0 : textH / 2, duration: 0.7, ease: "power2.inOut" })
+          .to(fade, { opacity: show ? 1 : 0, duration: 0.4,
+                      ease: "power1." + (show ? "inOut" : "out"),
+                      pointerEvents: show ? "all" : "none" }, show ? "-=90%" : "<");
+      }
+
+      const master = gsap.timeline({
+        scrollTrigger: { trigger: section, start: "top 25%", end: "bottom bottom", scrub: true } });
+      master.add(buildReveal())
+            .add(buildBurst(), "-=0.6")
+            .add(() => revealText(master.scrollTrigger.direction === 1), "-=0.32");
+
+      ScrollTrigger.refresh();
+    }
+
+    const imgs = items.map(it => it.querySelector(".gg-col-img"));
+    const urls = imgs.map(el => {
+      const m = /url\(\s*["']?([^"')]+)["']?\s*\)/.exec(el.style.backgroundImage || "");
+      return m ? m[1].trim() : "";
+    });
+
+    function placeholder(i) {
+      const svg =
+        "<svg xmlns='http://www.w3.org/2000/svg' width='800' height='800' viewBox='0 0 800 800'>" +
+        "<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>" +
+        "<stop offset='0' stop-color='#e3ddcf'/><stop offset='1' stop-color='#cbc4b4'/>" +
+        "</linearGradient></defs>" +
+        "<rect width='800' height='800' fill='url(#g)'/>" +
+        "<rect x='150' y='150' width='500' height='500' rx='28' fill='none' stroke='#ffffff' stroke-opacity='0.35' stroke-width='16'/>" +
+        "<circle cx='400' cy='330' r='88' fill='none' stroke='#9a8f7c' stroke-width='16' opacity='0.7'/>" +
+        "<path d='M306 520 L400 426 L494 520 Z' fill='none' stroke='#9a8f7c' stroke-width='16' opacity='0.7'/>" +
+        "</svg>";
+      imgs[i].style.backgroundImage = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+    }
+
+    let built = false;
+    const runBuild = () => { if (!built) { built = true; build(); } };
+
+    const jobs = urls.map((u, i) =>
+      u ? new Promise(resolve => {
+        const im = new Image();
+        let settled = false;
+        let timer;
+        const finish = ok => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          if (!ok) placeholder(i);
+          resolve();
+        };
+        timer = setTimeout(() => finish(false), 6000);
+        im.onload = () => finish(true);
+        im.onerror = () => finish(false);
+        im.src = u;
+      }) : Promise.resolve()
+    );
+
+    Promise.all(jobs).then(runBuild);
+  }
+
+  initBurst();
+
+  document.fonts.ready.then(() => ScrollTrigger.refresh());
+
+  if (!reduce) {
+    const header = document.querySelector(".site-header");
+    gsap.set(header, { yPercent: -120, opacity: 0, visibility: "hidden" });
+    ScrollTrigger.create({
+      start: "top -64",
+      onEnter: () => gsap.to(header, { yPercent: 0, opacity: 1, visibility: "visible", duration: 0.55, ease: "power2.out" }),
+      onLeaveBack: () => gsap.to(header, { yPercent: -120, opacity: 0, duration: 0.4, ease: "power2.in" })
+    });
+  }
+
+  const moreEl = document.querySelector(".content__more");
+  if (moreEl) {
+    moreEl.addEventListener("click", e => {
+      e.preventDefault();
+      const target = document.querySelector(".block-main");
+      const y = target.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
+      if (lenis) {
+        lenis.scrollTo(y, { duration: 3.5, easing: o => 1 - Math.pow(1 - Math.pow(o, 1.6), 4) });
+      } else {
+        target.scrollIntoView({ behavior: "smooth", block: "end" });
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

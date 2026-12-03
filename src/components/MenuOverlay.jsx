@@ -511,7 +511,19 @@ export default function MenuOverlay({
               onMouseEnter={() => hoverRow(rootRef.current.querySelectorAll(".mrow")[i])}
               onMouseLeave={() => leaveRow(rootRef.current.querySelectorAll(".mrow")[i])}
             >
-              <div className="oh mrow-title">
+              <div
+                className="oh mrow-title"
+                role="button"
+                tabIndex={0}
+                aria-label={`Open ${cat.label}`}
+                onClick={() => onSelect(cat.key)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onSelect(cat.key);
+                  }
+                }}
+              >
                 <SplitTitle num={cat.num} label={cat.label} />
               </div>
 
