@@ -66,6 +66,7 @@ export default function BurstGallery() {
       gsap.ticker.lagSmoothing(0);
       st.lenis = lenis;
       st.tick = tick;
+      window.__lenis = lenis;
     }
 
     const ctx = gsap.context(() => {
