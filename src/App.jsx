@@ -4,10 +4,20 @@ import Hero from "./components/Hero.jsx";
 import MenuOverlay from "./components/MenuOverlay.jsx";
 import Lightbox from "./components/Lightbox.jsx";
 import WeddingsPage from "./components/WeddingsPage.jsx";
+import EngagementsPage from "./components/EngagementsPage.jsx";
+import CommercialPage from "./components/CommercialPage.jsx";
+import EditorialsPage from "./components/EditorialsPage.jsx";
+
+const PAGE_HASHES = {
+  "#weddings": "weddings",
+  "#engagements": "engagements",
+  "#commercial": "commercial",
+  "#editorials": "editorials"
+};
 
 function hashView() {
-  return typeof window !== "undefined" && window.location.hash === "#weddings"
-    ? "weddings"
+  return typeof window !== "undefined" && PAGE_HASHES[window.location.hash]
+    ? PAGE_HASHES[window.location.hash]
     : "home";
 }
 
@@ -44,11 +54,16 @@ export default function App() {
       setMenuOpen(false);
       setMenuPreview(null);
 
-      if (key === "weddings") {
-        if (window.location.hash !== "#weddings") {
-          window.location.hash = "weddings";
+      if (
+        key === "weddings" ||
+        key === "engagements" ||
+        key === "commercial" ||
+        key === "editorials"
+      ) {
+        if (window.location.hash !== `#${key}`) {
+          window.location.hash = key;
         } else {
-          setView("weddings");
+          setView(key);
         }
         return;
       }
@@ -137,7 +152,7 @@ export default function App() {
     <div className="page-shell">
       <Header
         onOpenMenu={() => setMenuOpen(true)}
-        onNavigate={scrollTo}
+        onNavigate={navigateHome}
         activeSection={activeSection}
       />
 
@@ -147,6 +162,18 @@ export default function App() {
             onNavigate={navigateHome}
             onOpenLightbox={openLightbox}
           />
+        ) : view === "engagements" ? (
+          <EngagementsPage
+            onNavigate={navigateHome}
+            onOpenLightbox={openLightbox}
+          />
+        ) : view === "commercial" ? (
+          <CommercialPage
+            onNavigate={navigateHome}
+            onOpenLightbox={openLightbox}
+          />
+        ) : view === "editorials" ? (
+          <EditorialsPage />
         ) : (
           <Hero
             menuOpen={menuOpen}
@@ -164,6 +191,7 @@ export default function App() {
         onPreview={(key) => setMenuPreview(key)}
         onClosePreview={() => setMenuPreview(null)}
         onOpenLightbox={openLightbox}
+        onNavigate={navigateHome}
       />
 
       {lightbox && (

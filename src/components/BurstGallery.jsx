@@ -19,9 +19,6 @@ const IMG_IDS = [
 const IMG_BASE =
   "https://imagedelivery.net/_XdB7bWYK-JWmUTR66I7hQ/wedmain";
 
-const IMG_URL = (id) =>
-  `${IMG_BASE}/${id}/w=1100,q=85,f=auto,fit=scale-down`;
-
 const PLACEHOLDER = (() => {
   const svg =
     "<svg xmlns='http://www.w3.org/2000/svg' width='800' height='800' viewBox='0 0 800 800'>" +
@@ -44,8 +41,14 @@ const TILE_STYLE = {
   backgroundColor: "#ddd8cc"
 };
 
-export default function BurstGallery() {
+export default function BurstGallery({
+  imgBase = IMG_BASE,
+  imgIds = IMG_IDS,
+  title = "Unscripted by design",
+  desc = "Most of your day will happen without direction, so we photograph it that way. Close when it counts. Out of sight when the moment is yours. The portraits are the only part that's staged, and even those keep moving so they feel like something you lived rather than something you posed for."
+} = {}) {
   const rootRef = useRef(null);
+  const IMG_URL = (id) => `${imgBase}/${id}/w=1100,q=85,f=auto,fit=scale-down`;
 
   useEffect(() => {
     const root = rootRef.current;
@@ -279,7 +282,7 @@ export default function BurstGallery() {
               className="content-title content__title lab"
               style={{ fontSize: "var(--lab)", color: "#9a8f7c" }}
             >
-              Unscripted by design
+              {title}
             </div>
             <p
               className="content-desc content__description"
@@ -295,11 +298,7 @@ export default function BurstGallery() {
                 textWrap: "pretty"
               }}
             >
-              Most of your day will happen without direction, so we photograph it
-              that way. Close when it counts. Out of sight when the moment is
-              yours. The portraits are the only part that's staged, and even
-              those keep moving so they feel like something you lived rather than
-              something you posed for.
+              {desc}
             </p>
             <div className="content__more" aria-hidden="true">
               <span className="cmore-line"></span>
@@ -331,7 +330,7 @@ export default function BurstGallery() {
                 willChange: "transform"
               }}
             >
-              {IMG_IDS.map((id) => (
+              {imgIds.map((id) => (
                 <div
                   key={id}
                   className="gg-col-item"

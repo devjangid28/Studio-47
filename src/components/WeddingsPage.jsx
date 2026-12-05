@@ -399,10 +399,10 @@ export default function WeddingsPage({ onNavigate, onOpenLightbox }) {
     const update = () => {
       const heroBottom = hero.getBoundingClientRect().bottom;
       rail.classList.toggle("on", heroBottom < window.innerHeight * 0.4);
+      const refY = window.innerHeight;
       let active = null;
       chapters.forEach((c) => {
-        const r = c.section.getBoundingClientRect();
-        if (r.top < window.innerHeight * 0.62 && r.bottom > window.innerHeight * 0.18) {
+        if (c.section.getBoundingClientRect().top <= refY) {
           active = c.link;
         }
       });

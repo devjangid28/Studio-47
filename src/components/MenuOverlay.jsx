@@ -76,7 +76,8 @@ export default function MenuOverlay({
   onSelect,
   onPreview,
   onClosePreview,
-  onOpenLightbox
+  onOpenLightbox,
+  onNavigate
 }) {
   const rootRef = useRef(null);
   const prevFocusRef = useRef(null);
@@ -432,8 +433,7 @@ export default function MenuOverlay({
 
   const goHome = (e) => {
     e.preventDefault();
-    onClose();
-    document.getElementById("home")?.scrollIntoView({ behavior: "smooth" });
+    onNavigate("home");
   };
 
   const goSection = (e, id) => {
