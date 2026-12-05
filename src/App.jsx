@@ -7,12 +7,14 @@ import WeddingsPage from "./components/WeddingsPage.jsx";
 import EngagementsPage from "./components/EngagementsPage.jsx";
 import CommercialPage from "./components/CommercialPage.jsx";
 import EditorialsPage from "./components/EditorialsPage.jsx";
+import AboutPage from "./components/AboutPage.jsx";
 
 const PAGE_HASHES = {
   "#weddings": "weddings",
   "#engagements": "engagements",
   "#commercial": "commercial",
-  "#editorials": "editorials"
+  "#editorials": "editorials",
+  "#about": "about"
 };
 
 function hashView() {
@@ -83,6 +85,11 @@ export default function App() {
     (id) => {
       setMenuOpen(false);
       setMenuPreview(null);
+      if (id === "about") {
+        clearHash();
+        setView("about");
+        return;
+      }
       if (view !== "home") {
         clearHash();
         setView("home");
@@ -174,6 +181,11 @@ export default function App() {
           />
         ) : view === "editorials" ? (
           <EditorialsPage />
+        ) : view === "about" ? (
+          <AboutPage
+            onNavigate={navigateHome}
+            onOpenLightbox={openLightbox}
+          />
         ) : (
           <Hero
             menuOpen={menuOpen}

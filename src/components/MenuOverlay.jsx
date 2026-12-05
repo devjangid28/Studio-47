@@ -614,6 +614,7 @@ export default function MenuOverlay({
                   onClick={(e) => {
                     e.preventDefault();
                     if (l.galleries) onSelect(CATEGORIES[0].key);
+                    else if (l.href === "#about") onNavigate("about");
                     else goSection(e, l.href.slice(1));
                   }}
                 >
