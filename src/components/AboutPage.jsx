@@ -923,7 +923,6 @@ function PeekSection({ peekBtnRef, peekPanelRef }) {
               aria-controls="early-work"
             >
               <span className="ab-peek-label">Peek at the early stuff</span>
-              <span className="ab-peek-face" aria-hidden="true">🫣</span>
             </button>
             <div className="ab-earlywork" id="early-work" data-peek-panel="" ref={peekPanelRef}>
               <p className="ab-early-cap lab">Everyone starts somewhere. Mine was food, LEGO, and anything that would hold still.</p>
