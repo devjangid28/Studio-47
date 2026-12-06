@@ -21,11 +21,9 @@ const CAT_BY_KEY = Object.fromEntries(CATEGORIES.map((c) => [c.key, c]));
 
 const SHEET_ROWS = [
   { type: "main", cat: CAT_BY_KEY.weddings, href: "/weddings" },
-  { type: "sub", label: CAT_BY_KEY.weddings.subLinks[0].label, href: "/stories" },
   { type: "main", cat: CAT_BY_KEY.engagements, href: "/engagements" },
   { type: "main", cat: CAT_BY_KEY.commercial, href: "/commercial" },
-  { type: "main", cat: CAT_BY_KEY.editorials, href: "/editorials" },
-  { type: "sub", label: CAT_BY_KEY.editorials.subLinks[0].label, href: "/editorials/exchange" }
+  { type: "main", cat: CAT_BY_KEY.editorials, href: "/editorials" }
 ];
 
 function HomeIcon() {

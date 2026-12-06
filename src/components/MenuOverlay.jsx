@@ -463,15 +463,6 @@ export default function MenuOverlay({
     onClose();
   };
 
-  const subLinks = [
-    { num: "05", label: "Inquire", href: "/contact", cta: true },
-    { num: "06", label: "Pricing", href: "/pricing", cta: false },
-    { num: "07", label: "About", href: "#about", cta: false },
-    { num: "08", label: "Sign in", href: "#signin", cta: false, signin: true },
-    { num: "09", label: "Family", href: null, cta: false },
-    { num: "10", label: "Editorial Exchange", href: "#stories", cta: false }
-  ];
-
   return (
     <div
       className="mo"
@@ -508,9 +499,11 @@ export default function MenuOverlay({
         <a id="menuLogo" className="mo-logo" href="#home" onClick={goHome}>
           {SITE.name}
         </a>
-        <a className="lab m-inquire" href="/contact" onClick={(e) => { e.preventDefault(); onInquire(); }}>
-          Inquire
-        </a>
+        {/* FIX: duplicate Inquire in menu overlay — the header's .nav-cta
+            stays visible and interactive above the overlay (z-index 101,
+            pointer-events: auto), so this second pill overlapped it at the
+            same top-right position while the menu was open. The overlay's
+            copy is removed; only the header CTA remains. */}
       </div>
 
       <div className="mrows mrows-front" data-mrows>
@@ -598,52 +591,6 @@ export default function MenuOverlay({
             </div>
           );
         })}
-
-        <div className="mstories">
-          <span className="mstories-tag lab">Stories</span>
-          {STORIES.map((s) => (
-            <a
-              key={s.id}
-              className="mstory"
-              href="#stories"
-              data-txt={s.title}
-              onClick={(e) => goSection(e, "stories")}
-            >
-              <span className="mstory-name">{s.title}</span>
-              <span className="mstory-meta">{s.location} · {s.date}</span>
-            </a>
-          ))}
-        </div>
-
-        <div style={{ borderTop: "1px solid rgba(244,239,228,0.14)" }} />
-
-        <div className="mi-wrap">
-          <div className="mi-anim" style={{ animationDelay: "0.56s" }}>
-            {subLinks.map((l) =>
-              l.href ? (
-                <a
-                  key={l.num}
-                  className={`m-sub${l.cta ? " m-sub--cta" : ""}`}
-                  href={l.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    if (l.href === "/contact") onInquire();
-                    else if (l.href === "/pricing") onNavigate("pricing");
-                    else if (l.signin) return;
-                    else if (l.href === "#about") onNavigate("about");
-                    else goSection(e, l.href.slice(1));
-                  }}
-                >
-                  <span className="m-sub-num">{l.num}</span>{l.label}
-                </a>
-              ) : (
-                <span key={l.num} className="m-sub" style={{ color: "#6f685c", cursor: "default" }}>
-                  <span className="m-sub-num">{l.num}</span>{l.label}
-                </span>
-              )
-            )}
-          </div>
-        </div>
       </div>
 
       <div className="mcover" aria-hidden="true" />

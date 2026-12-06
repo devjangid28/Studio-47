@@ -1,4 +1,7 @@
-import { SITE, FOOTER_LINKS } from "../data/content.js";
+import { SITE } from "../data/content.js";
+
+const INSTAGRAM_URL =
+  "https://www.instagram.com/studio47__?lqvp=Z2t6b3o0dm5md251";
 
 export default function MobileFooter({ view }) {
   const fixed = view === "home";
@@ -11,26 +14,15 @@ export default function MobileFooter({ view }) {
       </span>
       <span className="lab sf-line sf-links">
         <span className="sf-grp">
-          {FOOTER_LINKS.map((link) =>
-            link.href.startsWith("#") ? (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={(e) => e.preventDefault()}
-              >
-                {link.label}
-              </a>
-            ) : (
-              <a
-                key={link.label}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {link.label}
-              </a>
-            )
-          )}
+          <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Instagram
+          </a>
+          <span className="sf-grp">Terms</span>
+          <span className="sf-grp">Privacy</span>
         </span>
       </span>
     </footer>

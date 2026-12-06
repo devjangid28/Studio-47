@@ -48,13 +48,6 @@ export default function Header({ onOpenMenu, onNavigate, activeSection, contactA
             <span className="cta-roll-b" aria-hidden="true">Inquire</span>
           </span>
         </a>
-        <a
-          className="lab h-login h-login--phone"
-          href="#login"
-          onClick={(e) => e.preventDefault()}
-        >
-          Sign in
-        </a>
       </div>
     </header>
   );

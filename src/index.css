@@ -240,33 +240,47 @@ img {
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* FIX: nav Inquire button overlap — the roll is a flex box in which the
+   original and the duplicate occupy the exact same space. The duplicate
+   is absolutely pinned to inset: 0 (same origin, same size as the
+   original) and is offset only by a translateY transform, so it can
+   never sit beside the original. This is the standard rolling-label
+   pattern; only transform animates, timing/easing unchanged. */
 .cta-roll {
   position: relative;
   z-index: 1;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
 }
 
 .cta-roll-a,
 .cta-roll-b {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .cta-roll-b {
   position: absolute;
-  left: 0;
-  top: 115%;
+  inset: 0;
   color: #f4efe4;
+  transform: translateY(115%);
 }
 
 .nav-cta:hover .cta-fill {
   transform: scale(2.8);
 }
 
-.nav-cta:hover .cta-roll-a,
-.nav-cta:hover .cta-roll-b {
+.nav-cta:hover .cta-roll-a {
   transform: translateY(-115%);
+}
+
+.nav-cta:hover .cta-roll-b {
+  transform: translateY(0);
 }
 
 .nav-cta:hover {
@@ -2121,6 +2135,32 @@ html.menu-open .site-nav .h-right > *:not(.nav-cta):not(.h-login--desk) {
   color: var(--red-hover);
 }
 
+/* Web screen only: breathing room at the footer edges
+   (Kolkata · New Delhi · Available worldwide on the left,
+   Instagram · Terms · Privacy on the right). */
+@media (min-width: 821px) {
+  .sf .sf-loc {
+    padding-left: 20px;
+  }
+
+  .sf .sf-links {
+    padding-right: 20px;
+  }
+
+  /* FIX: web footer spacing — Instagram · Terms · Privacy were touching
+     because the old "a + a::before" separator no longer matches once
+     Terms/Privacy became spans. Space every pair with a dot separator. */
+  .sf .sf-links > .sf-grp > * + * {
+    margin-left: 8px;
+  }
+
+  .sf .sf-links > .sf-grp > * + *::before {
+    content: "·";
+    margin-right: 8px;
+    color: var(--muted);
+  }
+}
+
 .sf-grp + .sf-grp {
   margin-left: 8px;
 }
@@ -3937,9 +3977,14 @@ html[data-ab]::-webkit-scrollbar {
   transform: scale(2.8);
 }
 
-.nav-cta.is-active .cta-roll-a,
-.nav-cta.is-active .cta-roll-b {
+/* FIX: nav Inquire button overlap — same aligned-origin treatment for
+   the active (contact/pricing) state. */
+.nav-cta.is-active .cta-roll-a {
   transform: translateY(-115%);
+}
+
+.nav-cta.is-active .cta-roll-b {
+  transform: translateY(0);
 }
 
 .transition-overlay {

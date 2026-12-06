@@ -684,11 +684,11 @@ try {
       const gap = st.dockTop - st.rect.bottom;
       if (gap < 12 || gap > 20) fails.push(`dock gap ${gap.toFixed(1)} not 12-20`);
       if (st.radius !== "22px") fails.push(`radius ${st.radius}`);
-      if (st.rows.length !== 6) fails.push(`rows=${st.rows.length} expected 6`);
+      if (st.rows.length !== 4) fails.push(`rows=${st.rows.length} expected 4`);
       else {
         const mains = st.rows.filter((r) => !r.sub);
         const subs = st.rows.filter((r) => r.sub);
-        if (mains.length !== 4 || subs.length !== 2) fails.push(`mains=${mains.length} subs=${subs.length}`);
+        if (mains.length !== 4 || subs.length !== 0) fails.push(`mains=${mains.length} subs=${subs.length}`);
       }
       if (!st.tagVisible) fails.push("tag not visible");
       if (st.rect.bottom > st.dockTop) fails.push("overlaps dock");

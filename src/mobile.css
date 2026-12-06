@@ -988,3 +988,16 @@
     }
   }
 }
+
+/* ============================================================
+   MOBILE-ONLY: breathing room between Instagram · Terms · Privacy
+   in the mobile footer (they render too close together).
+   ============================================================ */
+
+@media (max-width: 820px) {
+  .sf--mobile .sf-links > .sf-grp {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+}

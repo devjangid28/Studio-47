@@ -6,7 +6,7 @@ import "./ContactPage.css";
    ===================================================================== */
 const CONFIG = {
   endpoint: "/api/inquire",
-  contactEmail: "you@example.com",
+  contactEmail: "hello@studio47.in",
   currency: "$",
   rates: {
     wedding: 450,
@@ -874,27 +874,6 @@ export default function ContactPage() {
           If the form does not load, email <a href={`mailto:${CONFIG.contactEmail}`}>{CONFIG.contactEmail}</a> instead.
         </p>
         <div className="divider" />
-        <p className="mq-head">Some of the work</p>
-        <div className="marquee" aria-hidden="true">
-          <div className="mq-track">
-            <div className="mq-half">
-              {CLIENTS.map((name) => (
-                <span key={name} style={{ display: "contents" }}>
-                  <span className="mq-name">{name}</span>
-                  <span className="mq-dot">•</span>
-                </span>
-              ))}
-            </div>
-            <div className="mq-half">
-              {CLIENTS.map((name) => (
-                <span key={name} style={{ display: "contents" }}>
-                  <span className="mq-name">{name}</span>
-                  <span className="mq-dot">•</span>
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   );
