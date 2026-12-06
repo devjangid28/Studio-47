@@ -1,0 +1,1276 @@
+/* =====================================================================
+   CONTACT PAGE — port of inquire.html, scoped under .contact-page
+   ===================================================================== */
+.contact-page {
+  --page-bg: #efede7;
+  --card-open: #f4efe4;
+  --field-bg: #fdfcfa;
+  --border: #beb8ad;
+  --border-soft: #ddd8ce;
+  --dot: #94564f;
+  --cta: #bf1f37;
+  --cta-dark: #a50b1f;
+  --ink: #1b1b1b;
+  --muted: #6f675e;
+  --pop-border: #e6e1d7;
+  --band: #eae3d6;
+  --f-display: 'Cormorant Garamond', Georgia, serif;
+  --f-ui: 'Hanken Grotesk', system-ui, sans-serif;
+  --r-card: 4px;
+  --r-input: 4px;
+  --r-btn: 3px;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  min-height: 100vh;
+  background: var(--page-bg);
+  color: var(--ink);
+  font-family: var(--f-ui);
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  padding-top: calc(var(--h) + 40px);
+}
+
+.contact-page * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.contact-page button {
+  font: inherit;
+  color: inherit;
+}
+
+.contact-page input,
+.contact-page select,
+.contact-page textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.contact-page .cp-vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.contact-page :focus-visible {
+  outline: 2px solid var(--cta);
+  outline-offset: 2px;
+}
+
+/* ---------------- page + header (centered) ---------------- */
+.contact-page .page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+.contact-page .hdr {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.contact-page .eyebrow {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #a89b87;
+}
+
+.contact-page .title {
+  font-family: var(--f-display);
+  font-weight: 300;
+  font-size: clamp(56px, 9vw, 96px);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 16px 0 12px;
+}
+
+.contact-page .subtitle {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(18px, 2.2vw, 23px);
+  color: var(--muted);
+}
+
+/* ---------------- stepper column ---------------- */
+.contact-page .stepper {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* ---------------- step cards ---------------- */
+.contact-page .step {
+  position: relative;
+  z-index: 1;
+  background: #fcfaf8;
+  border: 1px solid var(--pop-border);
+  border-radius: var(--r-card);
+  padding: 16px 24px;
+  margin-bottom: 14px;
+  scroll-margin-top: 96px;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.contact-page .step[data-state="closed"]:hover {
+  border-color: var(--border);
+}
+
+.contact-page .step[data-state="open"] {
+  background: var(--card-open);
+  border-color: var(--border);
+  padding: 28px;
+  z-index: 5;
+}
+
+.contact-page .step[data-state="done"] {
+  background: var(--field-bg);
+}
+
+.contact-page .step-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.contact-page .dot {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid var(--dot);
+  transition: background 0.2s ease;
+}
+
+.contact-page .step[data-state="open"] .dot {
+  background: var(--dot);
+}
+
+.contact-page .done-ic {
+  display: none;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--dot);
+}
+
+.contact-page .step[data-state="done"] .dot {
+  display: none;
+}
+
+.contact-page .step[data-state="done"] .done-ic {
+  display: block;
+}
+
+.contact-page .step-title {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.contact-page .step[data-state="open"] .step-title,
+.contact-page .step[data-state="done"] .step-title {
+  color: var(--ink);
+}
+
+.contact-page .edit {
+  display: none;
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.contact-page .step[data-state="done"] .edit {
+  display: inline;
+}
+
+.contact-page .edit:hover {
+  color: var(--dot);
+}
+
+.contact-page .step-summary {
+  display: none;
+  padding-top: 8px;
+}
+
+.contact-page .sum-line {
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.contact-page .step[data-state="done"] .step-summary {
+  display: block;
+}
+
+/* ---------------- accordion body (grid rows technique) ---------------- */
+.contact-page .step-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.28s ease, opacity 0.2s ease;
+}
+
+.contact-page .step-body > .step-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.contact-page .step[data-state="open"] .step-body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.contact-page .step[data-state="open"] .step-inner {
+  margin-top: 22px;
+}
+
+.contact-page .step[data-state="open"] .step-body,
+.contact-page .step[data-state="open"] .step-inner {
+  overflow: visible;
+}
+
+.contact-page .step[data-state="open"].is-animating .step-body,
+.contact-page .step[data-state="open"].is-animating .step-inner {
+  overflow: hidden;
+}
+
+.contact-page .step:not([data-state="open"]) .step-inner {
+  overflow: hidden;
+  visibility: hidden;
+}
+
+/* ---------------- form controls ---------------- */
+.contact-page .lbl {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.contact-page .req {
+  color: var(--dot);
+  margin-left: 4px;
+}
+
+.contact-page input[type="text"],
+.contact-page input[type="email"],
+.contact-page input[type="tel"],
+.contact-page select,
+.contact-page textarea {
+  width: 100%;
+  background: var(--field-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-input);
+  padding: 12px 14px;
+  font-size: 16px;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.contact-page input:focus,
+.contact-page select:focus,
+.contact-page textarea:focus {
+  border-color: var(--ink);
+}
+
+.contact-page input::placeholder,
+.contact-page textarea::placeholder {
+  color: var(--muted);
+}
+
+.contact-page textarea {
+  display: block;
+  resize: vertical;
+  min-height: 240px;
+  line-height: 1.5;
+}
+
+.contact-page .help {
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.contact-page .link-add {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--dot);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  padding: 2px 0;
+}
+
+.contact-page .link-add:hover {
+  color: var(--ink);
+}
+
+.contact-page .select-wrap {
+  position: relative;
+}
+
+.contact-page .select-wrap select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+}
+
+.contact-page .select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+/* ---------------- boxes ---------------- */
+.contact-page .box {
+  background: var(--field-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  overflow: hidden;
+}
+
+.contact-page .join .row {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 94px;
+  padding: 10px 18px;
+}
+
+.contact-page .join .row + .row {
+  border-top: 1px solid var(--border-soft);
+}
+
+.contact-page .join .row .lbl {
+  margin-bottom: 2px;
+}
+
+.contact-page .box .inp {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.contact-page .box .inp:focus {
+  border: 0;
+}
+
+.contact-page .box.solo {
+  min-height: 93px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contact-page .box.solo .lbl {
+  margin-bottom: 2px;
+}
+
+/* ---------------- buttons ---------------- */
+.contact-page .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 56px;
+  padding: 0 32px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: var(--r-btn);
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.contact-page .btn .arr {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.contact-page .btn-outline {
+  background: transparent;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+}
+
+.contact-page .btn-outline:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.contact-page .btn-solid {
+  background: var(--cta);
+  border: 1px solid var(--cta);
+  color: #fff;
+  font-weight: 600;
+}
+
+.contact-page .btn-solid:hover {
+  background: var(--cta-dark);
+  border-color: var(--cta-dark);
+}
+
+.contact-page .btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.contact-page .step-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+/* ---------------- validation ---------------- */
+.contact-page .err {
+  display: none;
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--dot);
+}
+
+.contact-page .err.show {
+  display: block;
+}
+
+.contact-page input.invalid,
+.contact-page select.invalid,
+.contact-page textarea.invalid {
+  border-color: var(--dot);
+}
+
+/* ---------------- tiles ---------------- */
+.contact-page .tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.contact-page .tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 120px;
+  background: var(--field-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  padding: 18px;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.contact-page .tile:hover {
+  border-color: var(--ink);
+}
+
+.contact-page .tile.is-selected {
+  border-color: var(--ink);
+}
+
+.contact-page .tile-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+
+.contact-page .tile:hover .tile-icon,
+.contact-page .tile.is-selected .tile-icon {
+  color: var(--ink);
+}
+
+.contact-page .tile-radio {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid var(--dot);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.contact-page .tile:hover .tile-radio {
+  border-color: var(--ink);
+}
+
+.contact-page .tile.is-selected .tile-radio {
+  background: var(--dot);
+  border-color: var(--dot);
+}
+
+.contact-page .tile-label {
+  font-size: 17px;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+/* ---------------- dashed add buttons ---------------- */
+.contact-page .dashed {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: 1px dashed var(--border);
+  border-radius: var(--r-btn);
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.contact-page .dashed .plus {
+  color: var(--dot);
+  font-weight: 600;
+}
+
+.contact-page .dashed:hover {
+  border-color: var(--ink);
+}
+
+/* ---------------- person / location rows ---------------- */
+.contact-page .person-row,
+.contact-page .loc-pair {
+  background: var(--field-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-card);
+  padding: 20px;
+  margin-top: 14px;
+  position: relative;
+}
+
+.contact-page .loc-pair {
+  border-style: dashed;
+  border-color: var(--border);
+}
+
+.contact-page .person-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.contact-page .person-num {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contact-page .remove-link {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.contact-page .remove-link:hover {
+  color: var(--dot);
+}
+
+.contact-page .person-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 20px;
+}
+
+.contact-page .person-grid .fld input,
+.contact-page .person-grid .fld select {
+  height: 58px;
+}
+
+.contact-page .fld .lbl {
+  margin-bottom: 6px;
+}
+
+.contact-page .loc-pair .fld {
+  margin-bottom: 14px;
+  display: block;
+}
+
+.contact-page .loc-pair .fld:last-child {
+  margin-bottom: 0;
+}
+
+.contact-page .loc-pair .fld input {
+  height: 58px;
+}
+
+.contact-page .loc-pair .remove-link {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+}
+
+/* ---------------- when: date row ---------------- */
+.contact-page .date-row {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.contact-page .date-label-wrap {
+  min-width: 312px;
+  flex: 0 1 312px;
+}
+
+.contact-page .date-label-wrap .lbl {
+  margin-bottom: 8px;
+}
+
+.contact-page .date-input-wrap {
+  position: relative;
+  width: 312px;
+  max-width: 100%;
+}
+
+.contact-page .date-input-wrap input {
+  width: 312px;
+  max-width: 100%;
+  height: 58px;
+  padding-right: 46px;
+  font-size: 16px;
+}
+
+.contact-page .date-input-wrap input::placeholder {
+  color: var(--muted);
+}
+
+.contact-page .cal-btn {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--muted);
+  display: flex;
+  padding: 4px;
+}
+
+.contact-page .cal-btn:hover {
+  color: var(--ink);
+}
+
+.contact-page .date-link {
+  margin-bottom: 16px;
+}
+
+.contact-page .cp-range-wrap {
+  margin-top: 18px;
+}
+
+/* ---------------- date picker popover ---------------- */
+.contact-page .picker {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 80;
+  width: 393px;
+  max-width: calc(100vw - 32px);
+  background: var(--field-bg);
+  border: 1px solid var(--pop-border);
+  border-radius: 16px;
+  padding: 22px 24px 26px;
+  box-shadow: 0 14px 40px rgba(60, 50, 40, 0.16);
+  animation: cpDpIn 0.16s ease;
+}
+
+@keyframes cpDpIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.contact-page .dp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.contact-page .dp-nav {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.contact-page .dp-nav:hover {
+  color: var(--dot);
+}
+
+.contact-page .dp-nav[aria-disabled="true"] {
+  color: #c9c5bd;
+  cursor: default;
+}
+
+.contact-page .dp-month {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.contact-page .dp-dow {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 12px;
+}
+
+.contact-page .dp-dow span {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.contact-page .dp-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 0;
+}
+
+.contact-page .picker.up {
+  bottom: calc(100% + 8px);
+  top: auto;
+}
+
+.contact-page .dp-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 25, 20, 0.35);
+  z-index: 59;
+  display: none;
+}
+
+.contact-page .dp-day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  border: 0;
+  background: none;
+  font: 400 18px/1 var(--f-ui), sans-serif;
+  color: var(--ink);
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background 0.12s ease;
+}
+
+.contact-page .dp-day:hover:not(.is-off) {
+  background: #f0ebe0;
+}
+
+.contact-page .dp-day.is-off {
+  color: #c9c5bd;
+  cursor: default;
+}
+
+.contact-page .dp-day.is-today {
+  box-shadow: 0 0 0 1px var(--muted);
+}
+
+.contact-page .dp-day.is-sel {
+  background: var(--ink);
+  color: #fff;
+}
+
+.contact-page .dp-day.in-range {
+  background: var(--band);
+}
+
+.contact-page .dp-day.is-sel.in-range {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* ---------------- time custom dropdowns ---------------- */
+.contact-page .time-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 18px;
+}
+
+.contact-page .time-wrap {
+  position: relative;
+}
+
+.contact-page .time-field {
+  width: 100%;
+  height: 58px;
+  background: var(--field-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-input);
+  padding: 0 14px;
+  font-size: 16px;
+  color: var(--muted);
+  cursor: pointer;
+  text-align: left;
+}
+
+.contact-page .time-field:focus {
+  border-color: var(--ink);
+}
+
+.contact-page .time-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  width: 100%;
+  max-height: 260px;
+  overflow: auto;
+  background: var(--field-bg);
+  border: 1px solid var(--pop-border);
+  border-radius: 10px;
+  padding: 6px;
+  box-shadow: 0 14px 40px rgba(60, 50, 40, 0.16);
+}
+
+.contact-page .time-opt {
+  display: block;
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: 10px 14px;
+  font-size: 15px;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.contact-page .time-opt:hover {
+  background: #f0ebe0;
+}
+
+/* ---------------- intro call calendar ---------------- */
+.contact-page .req-note {
+  font-size: 16px;
+  color: var(--ink);
+  margin-top: 22px;
+}
+
+.contact-page .req-note .req {
+  color: var(--dot);
+}
+
+.contact-page .ic-month {
+  margin-top: 24px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contact-page .ic-wrap {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--field-bg);
+  margin-top: 12px;
+}
+
+.contact-page .ic-dow {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: var(--card-open);
+  min-height: 38px;
+  border-bottom: 1px solid var(--border);
+}
+
+.contact-page .ic-dow span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contact-page .ic-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.contact-page .ic-day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 99px;
+  border: 0;
+  border-right: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+  font: 300 24px/1 var(--f-ui), sans-serif;
+  background: var(--field-bg);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.contact-page .ic-day:nth-child(5n) {
+  border-right: 0;
+}
+
+.contact-page .ic-grid > :nth-last-child(-n + 5) {
+  border-bottom: 0;
+}
+
+.contact-page .ic-day:hover:not(.off) {
+  background: #f7f3ea;
+}
+
+.contact-page .ic-day.off {
+  background: var(--card-open);
+  color: #8a857c;
+  cursor: not-allowed;
+}
+
+.contact-page .ic-day.sel {
+  box-shadow: inset 0 0 0 1px var(--ink);
+  font-weight: 400;
+}
+
+.contact-page .caption {
+  font-size: 16px;
+  color: var(--muted);
+  margin-top: 16px;
+}
+
+.contact-page .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.contact-page .chip {
+  height: 44px;
+  padding: 0 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  background: var(--field-bg);
+  font-size: 15px;
+  cursor: pointer;
+  border-radius: var(--r-btn);
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.contact-page .chip:hover {
+  border-color: var(--ink);
+}
+
+.contact-page .chip.is-selected {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+/* ---------------- estimate card ---------------- */
+.contact-page .estimate {
+  position: relative;
+  z-index: 1;
+  background: var(--field-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  padding: 24px;
+  margin: 14px 0;
+}
+
+.contact-page .estimate-title {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.contact-page .estimate-body {
+  font-family: var(--f-display);
+  font-size: 26px;
+  color: var(--ink);
+}
+
+.contact-page .estimate-body .hint {
+  font-family: var(--f-ui);
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ---------------- submit / thanks ---------------- */
+.contact-page .submit-area {
+  margin-top: 6px;
+}
+
+.contact-page .submit-error {
+  display: none;
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--dot);
+}
+
+.contact-page .submit-error.show {
+  display: block;
+}
+
+.contact-page .cp-thanks {
+  text-align: center;
+  padding: 60px 0;
+}
+
+.contact-page .thanks-serif {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(30px, 5vw, 46px);
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.contact-page .thanks-sub {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.contact-page .fallback {
+  margin-top: 30px;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.contact-page .fallback a {
+  color: var(--ink);
+  text-underline-offset: 4px;
+}
+
+.contact-page .fallback a:hover {
+  color: var(--dot);
+}
+
+/* ---------------- footer marquee ---------------- */
+.contact-page .divider {
+  border-top: 1px solid var(--border-soft);
+  margin: 72px auto 0;
+  max-width: 800px;
+}
+
+.contact-page .mq-head {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 34px 0 24px;
+}
+
+.contact-page .marquee {
+  overflow: hidden;
+  padding-bottom: 8px;
+}
+
+.contact-page .mq-track {
+  display: flex;
+  width: max-content;
+  animation: cpMq 42s linear infinite;
+}
+
+.contact-page .mq-half {
+  display: flex;
+  align-items: center;
+}
+
+.contact-page .mq-name {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: 25px;
+  color: var(--muted);
+  padding: 0 26px;
+  white-space: nowrap;
+}
+
+.contact-page .mq-dot {
+  color: var(--dot);
+  font-size: 11px;
+}
+
+@keyframes cpMq {
+  to { transform: translateX(-50%); }
+}
+
+/* ---------------- reveal animation ---------------- */
+.contact-page [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.contact-page [data-reveal].revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------------- responsive ---------------- */
+@media (max-width: 600px) {
+  .contact-page .page {
+    padding: 36px 18px 64px;
+  }
+  .contact-page .stepper {
+    max-width: 100%;
+  }
+  .contact-page .person-grid {
+    grid-template-columns: 1fr;
+  }
+  .contact-page .tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .contact-page .date-row {
+    gap: 12px;
+  }
+  .contact-page .date-label-wrap,
+  .contact-page .date-input-wrap,
+  .contact-page .date-input-wrap input {
+    width: 100%;
+  }
+  .contact-page .time-pair {
+    gap: 12px;
+  }
+  .contact-page .btn {
+    width: 100%;
+    padding: 0 18px;
+  }
+  .contact-page .step-actions {
+    display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-page .tile {
+    height: 110px;
+    padding: 14px;
+  }
+  .contact-page .ic-day {
+    min-height: 64px;
+    font-size: 18px;
+  }
+  .contact-page .ic-dow span {
+    font-size: 12px;
+  }
+  .contact-page .step {
+    padding: 16px;
+  }
+  .contact-page .step[data-state="open"] {
+    padding: 20px;
+  }
+  .contact-page .picker {
+    padding: 18px 16px 20px;
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    width: auto;
+    top: auto;
+    bottom: 24px;
+    max-width: none;
+  }
+  .contact-page .dp-backdrop {
+    display: block;
+  }
+  .contact-page .dp-day {
+    height: 44px;
+    font-size: 16px;
+  }
+  .contact-page .time-pair {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+}
+
+/* ---------------- reduced motion ---------------- */
+@media (prefers-reduced-motion: reduce) {
+  .contact-page * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .contact-page [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

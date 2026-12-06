@@ -3891,3 +3891,114 @@ html[data-ab]::-webkit-scrollbar {
     color: var(--red-hover);
   }
 }
+
+/* ============================================================
+   CONTACT PAGE — header + transition overlay
+   ============================================================ */
+
+.site-nav.is-contact,
+.site-nav.is-pricing {
+  background: rgba(239, 237, 231, 0.94);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-bottom: 1px solid #ddd8ce;
+  color: #1b1b1b;
+}
+
+.site-nav.is-contact .h-link,
+.site-nav.is-pricing .h-link {
+  color: #1b1b1b;
+}
+
+.nav-cta.is-active {
+  background: #bf1f37;
+  border-color: #bf1f37;
+  color: #fff;
+}
+
+.nav-cta.is-active .cta-fill {
+  transform: scale(2.8);
+}
+
+.nav-cta.is-active .cta-roll-a,
+.nav-cta.is-active .cta-roll-b {
+  transform: translateY(-115%);
+}
+
+.transition-overlay {
+  position: fixed;
+  inset: 0;
+  background: #efede7;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 80;
+  transition: opacity 0.35s ease;
+}
+
+.transition-overlay.is-on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ============================================================
+   PRICING PAGE (coming soon)
+   ============================================================ */
+
+.pricing-page {
+  min-height: 100vh;
+  background: #efede7;
+  color: #1b1b1b;
+  font-family: var(--font-label);
+  -webkit-font-smoothing: antialiased;
+  padding-top: calc(var(--h) + 40px);
+}
+
+.pr-page-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 60px 24px 80px;
+  text-align: center;
+}
+
+.pr-eyebrow {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #a89b87;
+  margin-bottom: 16px;
+}
+
+.pr-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(56px, 9vw, 96px);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #1b1b1b;
+  margin-bottom: 14px;
+}
+
+.pr-subtitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(18px, 2.2vw, 23px);
+  color: #6f675e;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.pr-coming {
+  margin-top: 56px;
+  display: inline-block;
+  border: 1px solid #beb8ad;
+  border-radius: 999px;
+  padding: 14px 34px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #1b1b1b;
+}

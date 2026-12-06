@@ -1,8 +1,8 @@
 import { SITE, NAV_LINKS } from "../data/content.js";
 
-export default function Header({ onOpenMenu, onNavigate, activeSection }) {
+export default function Header({ onOpenMenu, onNavigate, activeSection, contactActive = false, pricingActive = false }) {
   return (
-    <header className="site-nav">
+    <header className={`site-nav${contactActive ? " is-contact" : ""}${pricingActive ? " is-pricing" : ""}`}>
       <div className="h-left">
         <button
           className="menu-btn"
@@ -37,15 +37,9 @@ export default function Header({ onOpenMenu, onNavigate, activeSection }) {
           </a>
         ))}
         <a
-          href="https://app.studio47.in/login"
-          rel="nofollow"
-          className="lab h-link h-login h-login--desk"
-        >
-          Sign in
-        </a>
-        <a
-          href="#contact"
-          className="lab nav-cta cta-wired"
+          href="/contact"
+          className={`lab nav-cta cta-wired${contactActive ? " is-active" : ""}`}
+          aria-current={contactActive ? "page" : undefined}
           onClick={(e) => { e.preventDefault(); onNavigate("contact"); }}
         >
           <span className="cta-fill" aria-hidden="true" />
@@ -53,13 +47,6 @@ export default function Header({ onOpenMenu, onNavigate, activeSection }) {
             <span className="cta-roll-a">Inquire</span>
             <span className="cta-roll-b" aria-hidden="true">Inquire</span>
           </span>
-        </a>
-        <a
-          href="https://app.studio47.in/login"
-          rel="nofollow"
-          className="lab h-login h-login--phone"
-        >
-          Sign in
         </a>
       </div>
     </header>

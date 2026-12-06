@@ -85,7 +85,7 @@ const SCENES = [
   }
 ];
 
-export default function EditorialsPage() {
+export default function EditorialsPage({ onNavigate }) {
   const rootRef = useRef(null);
 
   useEffect(() => {
@@ -271,7 +271,10 @@ export default function EditorialsPage() {
           Editorial commissions and concept collaborations are open for 2026–27.
         </p>
         <span className="lab ed-cta-tag" data-rise>Start here</span>
-        <a className="disp ed-cta" href="/contact" data-rise>Inquire</a>
+        <a className="disp ed-cta" href="/contact" data-rise
+          onClick={(e) => { e.preventDefault(); if (onNavigate) onNavigate("contact"); }}>
+          Inquire
+        </a>
         <div className="ed-nav" data-rise>
           <a className="lab ed-prev" href="/commercial">← Previous · 03 Commercial</a>
           <a className="lab ed-next" href="/weddings">Up next · 01 Weddings →</a>

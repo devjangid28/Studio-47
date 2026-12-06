@@ -77,7 +77,8 @@ export default function MenuOverlay({
   onPreview,
   onClosePreview,
   onOpenLightbox,
-  onNavigate
+  onNavigate,
+  onInquire
 }) {
   const rootRef = useRef(null);
   const prevFocusRef = useRef(null);
@@ -451,8 +452,8 @@ export default function MenuOverlay({
   };
 
   const subLinks = [
-    { num: "05", label: "Inquire", href: "#contact", cta: true },
-    { num: "06", label: "Pricing", href: "#pricing", cta: false },
+    { num: "05", label: "Inquire", href: "/contact", cta: true },
+    { num: "06", label: "Pricing", href: "/pricing", cta: false },
     { num: "07", label: "About", href: "#about", cta: false },
     { num: "08", label: "Galleries", href: "#galleries", cta: false, galleries: true },
     { num: "09", label: "Studio 47", href: null, cta: false }
@@ -494,7 +495,7 @@ export default function MenuOverlay({
         <a id="menuLogo" className="mo-logo" href="#home" onClick={goHome}>
           {SITE.name}
         </a>
-        <a className="lab m-inquire" href="#contact" onClick={(e) => goSection(e, "contact")}>
+        <a className="lab m-inquire" href="/contact" onClick={(e) => { e.preventDefault(); onInquire(); }}>
           Inquire
         </a>
       </div>
@@ -613,7 +614,9 @@ export default function MenuOverlay({
                   href={l.href}
                   onClick={(e) => {
                     e.preventDefault();
-                    if (l.galleries) onSelect(CATEGORIES[0].key);
+                    if (l.href === "/contact") onInquire();
+                    else if (l.href === "/pricing") onNavigate("pricing");
+                    else if (l.galleries) onSelect(CATEGORIES[0].key);
                     else if (l.href === "#about") onNavigate("about");
                     else goSection(e, l.href.slice(1));
                   }}

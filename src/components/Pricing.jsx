@@ -24,11 +24,8 @@ export default function Pricing({ onNavigate }) {
                 <li key={f}>{f}</li>
               ))}
             </ul>
-            <button
-              className="lab ct-submit"
-              onClick={() => onNavigate("contact")}
-            >
-              {tier.cta}
+            <button className="lab ct-submit" disabled title="Coming soon">
+              Coming soon
             </button>
           </div>
         ))}

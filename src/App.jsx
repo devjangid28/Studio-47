@@ -8,6 +8,8 @@ import EngagementsPage from "./components/EngagementsPage.jsx";
 import CommercialPage from "./components/CommercialPage.jsx";
 import EditorialsPage from "./components/EditorialsPage.jsx";
 import AboutPage from "./components/AboutPage.jsx";
+import ContactPage from "./components/ContactPage.jsx";
+import PricingPage from "./components/PricingPage.jsx";
 
 const PAGE_HASHES = {
   "#weddings": "weddings",
@@ -17,18 +19,33 @@ const PAGE_HASHES = {
   "#about": "about"
 };
 
+const REDUCED =
+  typeof window !== "undefined" &&
+  window.matchMedia &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 function hashView() {
   return typeof window !== "undefined" && PAGE_HASHES[window.location.hash]
     ? PAGE_HASHES[window.location.hash]
     : "home";
 }
 
+function pathView() {
+  if (typeof window === "undefined") return null;
+  const p = window.location.pathname.replace(/\/+$/, "");
+  if (p === "/contact" || p === "/inquire" || p === "/inquire.html") return "contact";
+  if (p === "/pricing") return "pricing";
+  return null;
+}
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuPreview, setMenuPreview] = useState(null);
-  const [view, setView] = useState(hashView);
+  const [view, setView] = useState(() => pathView() || hashView());
   const [lightbox, setLightbox] = useState(null);
   const [activeSection, setActiveSection] = useState("home");
+  const [overlay, setOverlay] = useState(false);
+  const [contactNonce, setContactNonce] = useState(0);
 
   const scrollTo = useCallback((id) => {
     const el = document.getElementById(id);
@@ -41,20 +58,73 @@ export default function App() {
     }
   }, []);
 
+  /* Redirect legacy /inquire and /inquire.html to /contact */
   useEffect(() => {
-    const onHash = () => setView(hashView());
+    const p = window.location.pathname.replace(/\/+$/, "");
+    if (p === "/inquire" || p === "/inquire.html") {
+      window.history.replaceState(null, "", "/contact");
+      setView("contact");
+    }
+  }, []);
+
+  useEffect(() => {
+    const onHash = () => setView(pathView() || hashView());
+    const onPop = () => setView(pathView() || hashView());
     window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
+    window.addEventListener("popstate", onPop);
+    return () => {
+      window.removeEventListener("hashchange", onHash);
+      window.removeEventListener("popstate", onPop);
+    };
   }, []);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [view]);
 
+  /* Fade overlay to /contact */
+  const goContact = useCallback(() => {
+    setMenuOpen(false);
+    setMenuPreview(null);
+    if (view === "contact") {
+      window.scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" });
+      setContactNonce((n) => n + 1);
+      return;
+    }
+    setOverlay(true);
+    window.setTimeout(() => {
+      window.history.pushState(null, "", "/contact");
+      setView("contact");
+      window.scrollTo(0, 0);
+      window.setTimeout(() => setOverlay(false), 150);
+    }, 360);
+  }, [view]);
+
+  /* Fade overlay to /pricing */
+  const goPricing = useCallback(() => {
+    setMenuOpen(false);
+    setMenuPreview(null);
+    if (view === "pricing") {
+      window.scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" });
+      return;
+    }
+    setOverlay(true);
+    window.setTimeout(() => {
+      window.history.pushState(null, "", "/pricing");
+      setView("pricing");
+      window.scrollTo(0, 0);
+      window.setTimeout(() => setOverlay(false), 150);
+    }, 360);
+  }, [view]);
+
   const openGallery = useCallback(
     (key) => {
       setMenuOpen(false);
       setMenuPreview(null);
+
+      if (view === "contact" || view === "pricing") {
+        window.history.replaceState(null, "", window.location.pathname.replace(/\/contact\/?$/, "").replace(/\/pricing\/?$/, "") || "/");
+      }
 
       if (
         key === "weddings" ||
@@ -85,6 +155,17 @@ export default function App() {
     (id) => {
       setMenuOpen(false);
       setMenuPreview(null);
+      if (id === "contact") {
+        goContact();
+        return;
+      }
+      if (id === "pricing") {
+        goPricing();
+        return;
+      }
+      if (view === "contact" || view === "pricing") {
+        window.history.replaceState(null, "", window.location.pathname.replace(/\/contact\/?$/, "").replace(/\/pricing\/?$/, "") || "/");
+      }
       if (id === "about") {
         clearHash();
         setView("about");
@@ -96,7 +177,7 @@ export default function App() {
       }
       if (id) setTimeout(() => scrollTo(id), 60);
     },
-    [view, scrollTo, clearHash]
+    [view, goContact, goPricing, scrollTo, clearHash]
   );
 
   const openLightbox = useCallback((items, index) => {
@@ -161,6 +242,8 @@ export default function App() {
         onOpenMenu={() => setMenuOpen(true)}
         onNavigate={navigateHome}
         activeSection={activeSection}
+        contactActive={view === "contact"}
+        pricingActive={view === "pricing"}
       />
 
       <main>
@@ -180,7 +263,11 @@ export default function App() {
             onOpenLightbox={openLightbox}
           />
         ) : view === "editorials" ? (
-          <EditorialsPage />
+          <EditorialsPage onNavigate={navigateHome} />
+        ) : view === "contact" ? (
+          <ContactPage key={contactNonce} />
+        ) : view === "pricing" ? (
+          <PricingPage />
         ) : view === "about" ? (
           <AboutPage
             onNavigate={navigateHome}
@@ -204,6 +291,7 @@ export default function App() {
         onClosePreview={() => setMenuPreview(null)}
         onOpenLightbox={openLightbox}
         onNavigate={navigateHome}
+        onInquire={goContact}
       />
 
       {lightbox && (
@@ -215,6 +303,7 @@ export default function App() {
         />
       )}
 
+      <div className={`transition-overlay${overlay ? " is-on" : ""}`} aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
     </div>
   );
