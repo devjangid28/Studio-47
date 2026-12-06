@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import AboutOnward from "./AboutOnward.jsx";
@@ -405,12 +405,46 @@ export default function AboutPage({ onOpenLightbox, onNavigate }) {
   const peekBtnRef = useRef(null);
   const peekPanelRef = useRef(null);
 
+  /* ---- MOBILE-ONLY CHANGE (B): hero copy on phones ---- */
+  const [isMobile, setIsMobile] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(max-width: 767px)").matches
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const onChange = (e) => setIsMobile(e.matches);
+    if (mq.addEventListener) mq.addEventListener("change", onChange);
+    else mq.addListener(onChange);
+    return () => {
+      if (mq.removeEventListener) mq.removeEventListener("change", onChange);
+      else mq.removeListener(onChange);
+    };
+  }, []);
+
+  const heroCopy = isMobile
+    ? {
+        kicker: "Ethan W Photography · Washington DC · New York",
+        alt: "Portrait of Ethan Wong",
+        sigLabel: "By Ethan Wong",
+        sigText: "by Ethan Wong"
+      }
+    : {
+        kicker: "Studio 47 Photography · Washington DC · New York",
+        alt: "Portrait of Studio 47",
+        sigLabel: "By Studio 47",
+        sigText: "by Studio 47"
+      };
+
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
 
     const html = document.documentElement;
     html.dataset.ab = "";
+
+    const mqMobile = window.matchMedia("(max-width: 767px)");
 
     const tweens = [];
     const triggers = [];
@@ -420,6 +454,7 @@ export default function AboutPage({ onOpenLightbox, onNavigate }) {
       tweens.forEach((t) => t && t.kill());
       triggers.forEach((tr) => tr && tr.kill());
       listeners.forEach(([el, type, fn, opts]) => el.removeEventListener(type, fn, opts));
+      teardownNav();
     };
 
     /* ---- fit the hero word ---- */
@@ -452,7 +487,13 @@ export default function AboutPage({ onOpenLightbox, onNavigate }) {
     const hero = root.querySelector(".ab-hero");
     const heroPhoto = root.querySelector(".ab-hero-photo");
     if (!REDUCED && hero && word) {
-      gsap.set(word, { xPercent: -50, yPercent: -50 });
+      /* MOBILE-ONLY CHANGE (B): the mobile hero word keeps the CSS
+         translate(-50%) anchor (translate(-50%, 0%)); the extra -50%
+         vertical centering is a desktop behaviour. */
+      gsap.set(word, {
+        xPercent: -50,
+        ...(mqMobile.matches ? {} : { yPercent: -50 })
+      });
       const tw = gsap.fromTo(
         word,
         { y: 0 },
@@ -653,7 +694,12 @@ export default function AboutPage({ onOpenLightbox, onNavigate }) {
       listeners.push([cell, "click", onClick]);
     });
 
+    /* MOBILE-ONLY CHANGE (A): on phones the travel rows are driven by
+       the prev/next buttons below instead of drag / horizontal scroll,
+       so swiping can never hijack vertical page scroll. The pointer drag
+       (desktop/tablet behaviour) is skipped entirely on mobile. */
     root.querySelectorAll(".trav-row").forEach((row) => {
+      if (mqMobile.matches) return;
       const down = (e) => {
         if (e.button !== 0) return;
         const startX = e.clientX;
@@ -685,11 +731,93 @@ export default function AboutPage({ onOpenLightbox, onNavigate }) {
       listeners.push([row, "pointerdown", down]);
     });
 
-    if (REDUCED) {
-      root.querySelectorAll(".trav-frame img, .ab-early-cell img").forEach((img) => {
-        img.style.opacity = "1";
+    /* ---- MOBILE-ONLY CHANGE (A): travel band buttons ---- */
+    const navCleanups = [];
+    const teardownNav = () => {
+      navCleanups.forEach((fn) => fn());
+      navCleanups.length = 0;
+    };
+
+    const setupTravelNav = () => {
+      teardownNav();
+      if (!mqMobile.matches) return;
+      root.querySelectorAll(".trav-row").forEach((row) => {
+        const cells = Array.from(row.querySelectorAll(".trav-cell"));
+        if (cells.length <= 2) return;
+
+        const prev = document.createElement("button");
+        prev.type = "button";
+        prev.className = "trav-btn trav-btn--prev";
+        prev.setAttribute("aria-label", "Previous photo");
+        prev.textContent = "←";
+
+        const next = document.createElement("button");
+        next.type = "button";
+        next.className = "trav-btn trav-btn--next";
+        next.setAttribute("aria-label", "Next photo");
+        next.textContent = "→";
+
+        const nav = document.createElement("div");
+        nav.className = "trav-nav";
+        nav.append(prev, next);
+
+        const host = row.closest(".trav-pin") || row.parentElement;
+        host.insertBefore(nav, row);
+
+        const step = () => {
+          const cell = cells[0];
+          const gap = parseFloat(getComputedStyle(row).gap) || 12;
+          return Math.round(cell.getBoundingClientRect().width + gap);
+        };
+
+        const updateArrows = () => {
+          prev.disabled = row.scrollLeft <= 1;
+          next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1;
+        };
+
+        const go = (dir) => {
+          row.scrollBy({
+            left: dir * step(),
+            behavior: REDUCED ? "auto" : "smooth"
+          });
+        };
+        const onPrev = () => go(-1);
+        const onNext = () => go(1);
+        const onRowScroll = () => updateArrows();
+
+        prev.addEventListener("click", onPrev);
+        next.addEventListener("click", onNext);
+        row.addEventListener("scroll", onRowScroll, { passive: true });
+
+        const imgLoads = [];
+        cells.forEach((cell) => {
+          const img = cell.querySelector("img");
+          if (!img) return;
+          img.addEventListener("load", updateArrows, { once: true });
+          imgLoads.push(img);
+        });
+
+        updateArrows();
+
+        navCleanups.push(() => {
+          prev.removeEventListener("click", onPrev);
+          next.removeEventListener("click", onNext);
+          row.removeEventListener("scroll", onRowScroll);
+          imgLoads.forEach((img) => img.removeEventListener("load", updateArrows));
+          nav.remove();
+        });
       });
-    }
+    };
+
+    setupTravelNav();
+
+    const onMqMobile = (e) => {
+      if (e.matches) setupTravelNav();
+      else teardownNav();
+    };
+    if (mqMobile.addListener) mqMobile.addListener(onMqMobile);
+    else mqMobile.addEventListener("change", onMqMobile);
+    listeners.push([mqMobile, "change", onMqMobile]);
 
     /* ---- peek toggle ---- */
     const peekBtn = peekBtnRef.current;
@@ -747,20 +875,20 @@ export default function AboutPage({ onOpenLightbox, onNavigate }) {
     <div className="ab-page" ref={rootRef}>
       <main>
         <section className="ab-hero">
-          <div className="lab ab-hero-kicker">Studio 47 Photography · Washington DC · New York</div>
+          <div className="lab ab-hero-kicker">{heroCopy.kicker}</div>
           <h1 className="disp ab-hero-word" data-fit>
             About
           </h1>
           <img
             className="ab-hero-photo"
             src={HERO_PHOTO}
-            alt="Portrait of Studio 47"
+            alt={heroCopy.alt}
             fetchPriority="high"
             decoding="async"
           />
           <div className="ab-hero-foot">
-            <div className="ab-hero-sig" aria-label="By Studio 47">
-              by Studio 47
+            <div className="ab-hero-sig" aria-label={heroCopy.sigLabel}>
+              {heroCopy.sigText}
             </div>
             <p className="ab-preface">Long before any of these photographs, I was just a kid learning to look.</p>
           </div>

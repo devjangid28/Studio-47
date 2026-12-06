@@ -1,0 +1,100 @@
+/* ============================================================
+   ENGAGEMENTS + COMMERCIAL — PHONE-ONLY STYLES
+   Mirror of the Weddings phone treatment, scoped to the unique
+   markers of these two pages (#chap-datenight-media exists only on
+   Engagements, #chap-recpier only on Commercial). Desktop and all
+   other pages are untouched. All rules live inside phone media
+   queries except the default hide for the chapter nav chrome.
+   ============================================================ */
+
+@media (max-width: 860px) {
+  body:has(#chap-datenight-media) .wed-hero,
+  body:has(#chap-recpier) .wed-hero {
+    z-index: 6;
+  }
+
+  body:has(#chap-datenight-media),
+  body:has(#chap-recpier) {
+    overflow-x: clip;
+  }
+
+  body:has(#chap-datenight-media) .burst-root .block-wrapper,
+  body:has(#chap-recpier) .burst-root .block-wrapper {
+    pointer-events: none;
+  }
+
+  body:has(#chap-datenight-media) .burst-root .gallery-abs,
+  body:has(#chap-recpier) .burst-root .gallery-abs {
+    width: 88vw !important;
+  }
+
+  body:has(#chap-datenight-media) .burst-root .gallery-grid,
+  body:has(#chap-recpier) .burst-root .gallery-grid {
+    column-gap: 2.22vw !important;
+    row-gap: 2.78vw !important;
+    transform-origin: 50% 50%;
+  }
+
+  body:has(#chap-datenight-media) .burst-root .content-desc,
+  body:has(#chap-recpier) .burst-root .content-desc {
+    width: 82vw !important;
+    font-size: 18px !important;
+    line-height: 1.55 !important;
+  }
+
+  body:has(#chap-datenight-media) .wed-editorial .cbreak,
+  body:has(#chap-datenight-media) .wed-editorial .duo-2,
+  body:has(#chap-datenight-media) .wed-editorial .drift-trio,
+  body:has(#chap-recpier) .wed-editorial .cbreak,
+  body:has(#chap-recpier) .wed-editorial .duo-2,
+  body:has(#chap-recpier) .wed-editorial .drift-trio {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  body:has(#chap-datenight-media) .wed-editorial .cbreak > div,
+  body:has(#chap-datenight-media) .wed-editorial .duo-2 > div,
+  body:has(#chap-datenight-media) .wed-editorial .drift-trio > div,
+  body:has(#chap-recpier) .wed-editorial .cbreak > div,
+  body:has(#chap-recpier) .wed-editorial .duo-2 > div,
+  body:has(#chap-recpier) .wed-editorial .drift-trio > div {
+    grid-column: 1 / -1 !important;
+    margin: 0 !important;
+  }
+}
+
+@media (max-width: 700px) {
+  body:has(#chap-datenight-media) .wed-content,
+  body:has(#chap-recpier) .wed-content {
+    --head-band: 74px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: calc(var(--head-band) + 12px) 32px calc(var(--foot-band) + 2px);
+  }
+}
+
+@media (max-width: 640px) {
+  body:has(#chap-datenight-media) .wed-content,
+  body:has(#chap-recpier) .wed-content {
+    --foot-band: 107px;
+  }
+
+  body:has(#chap-datenight-media) .wed-editorial [data-para],
+  body:has(#chap-recpier) .wed-editorial [data-para] {
+    height: auto !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+  }
+
+  body:has(#chap-datenight-media) .wed-editorial [data-para] img,
+  body:has(#chap-recpier) .wed-editorial [data-para] img {
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    object-fit: contain;
+    transform: none !important;
+  }
+}

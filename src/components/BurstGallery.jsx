@@ -5,6 +5,10 @@ import Lenis from "lenis";
 
 gsap.registerPlugin(ScrollTrigger);
 
+if (typeof window !== "undefined") {
+  ScrollTrigger.config({ ignoreMobileResize: true });
+}
+
 const REDUCED =
   typeof window !== "undefined" &&
   window.matchMedia &&
@@ -45,7 +49,8 @@ export default function BurstGallery({
   imgBase = IMG_BASE,
   imgIds = IMG_IDS,
   title = "Unscripted by design",
-  desc = "Most of your day will happen without direction, so we photograph it that way. Close when it counts. Out of sight when the moment is yours. The portraits are the only part that's staged, and even those keep moving so they feel like something you lived rather than something you posed for."
+  desc = "Most of your day will happen without direction, so we photograph it that way. Close when it counts. Out of sight when the moment is yours. The portraits are the only part that's staged, and even those keep moving so they feel like something you lived rather than something you posed for.",
+  phoneBurst = false
 } = {}) {
   const rootRef = useRef(null);
   const IMG_URL = (id) => `${imgBase}/${id}/w=1100,q=85,f=auto,fit=scale-down`;
@@ -81,8 +86,117 @@ export default function BurstGallery({
       const items = [...section.querySelectorAll(".gg-col-item")];
       const imgs = items.map((it) => it.querySelector(".gg-col-img"));
 
+      /* Phone-specific burst choreography (Weddings page only):
+         entry stagger, sideways/vertical spread, zoom, label reveal.
+         All curves are piecewise-linear over s = scrollY (vh units). */
+      function phoneBuild() {
+        const vh = window.innerHeight;
+        const vw = window.innerWidth;
+        const itemSize = (0.88 * vw - 2 * (0.0222 * vw)) / 3;
+        const fade = more ? [desc, more] : desc;
+
+        const seg = (ptsArr, x) => {
+          const n = ptsArr.length;
+          if (x <= ptsArr[0][0]) return ptsArr[0][1];
+          for (let i = 1; i < n; i++) {
+            const b = ptsArr[i];
+            if (x <= b[0]) {
+              const a = ptsArr[i - 1];
+              const t = (x - a[0]) / (b[0] - a[0]);
+              return a[1] + (b[1] - a[1]) * t;
+            }
+          }
+          return ptsArr[n - 1][1];
+        };
+
+        const P = [0, 0.02, 0.1, 0.2, 0.33, 0.56, 0.71, 0.84, 0.95, 0.99, 1];
+        const pOf = (u) => {
+          const uu = gsap.utils.clamp(0, 1, u);
+          const i = Math.min(9, Math.floor(uu * 10));
+          const f = uu * 10 - i;
+          return P[i] + (P[i + 1] - P[i]) * f;
+        };
+
+        const XFRAC = [
+          [1.4, 0.002], [1.8, 0.029], [2.1, 0.104], [2.4, 0.274],
+          [2.7, 0.588], [3.0, 0.833], [3.3, 0.952], [3.6, 1]
+        ];
+        const YFRAC = [
+          [2.7, 0], [2.8, 0.022], [3.0, 0.104], [3.2, 0.247],
+          [3.4, 0.45], [3.6, 0.68], [3.8, 0.846], [4.0, 0.953],
+          [4.2, 1]
+        ];
+        const ZOOM = [
+          [1.5, 1.008], [1.6, 1.018], [1.7, 1.033], [1.8, 1.057],
+          [1.9, 1.091], [2.0, 1.14], [2.1, 1.205], [2.2, 1.291],
+          [2.3, 1.402], [2.4, 1.542], [2.5, 1.714], [2.6, 1.928],
+          [2.7, 2.161], [2.8, 2.358], [2.9, 2.517], [3.0, 2.644],
+          [3.1, 2.746], [3.2, 2.823], [3.3, 2.881], [3.4, 2.924],
+          [3.5, 2.954], [3.6, 2.974], [3.7, 2.987], [3.8, 2.994],
+          [3.9, 2.998]
+        ];
+
+        gsap.set(fade, { opacity: 0, pointerEvents: "none" });
+        gsap.set(title, { y: 0.23 * vh, opacity: 0 });
+
+        /* curtain: the pinned block's wrapper stays fixed behind the hero,
+           translateY = -(vh - s) for s in [0, vh], then pinned by sticky. */
+        gsap.from(wrapper, {
+          yPercent: -100,
+          ease: "none",
+          scrollTrigger: { trigger: section, start: "top bottom", end: "top top", scrub: true }
+        });
+
+        const sectionTop = () => section.getBoundingClientRect().top + window.scrollY;
+
+        const update = () => {
+          const sRaw = (window.scrollY - (sectionTop() - vh)) / vh;
+          const s = gsap.utils.clamp(0, 4.25, sRaw);
+          const scale = s <= 1.5 ? 1 : seg(ZOOM, s);
+          gsap.set(grid, { scale });
+          items.forEach((el, i) => {
+            const r = Math.floor(i / 3);
+            const c = i % 3;
+            const k = c === 1 ? r : 3 - r;
+            const start = 0.75 + 0.2 * k;
+            const u = (s - start) / 1.68;
+            const yIn = (c === 1 ? 1 : -1) * 558 * (1 - pOf(u));
+            let x = 0;
+            let y = 0;
+            if (c === 0) x = -0.396 * itemSize * seg(XFRAC, s);
+            else if (c === 2) x = 0.396 * itemSize * seg(XFRAC, s);
+            if (c === 1) y = (r < 2 ? -1 : 1) * 0.9 * itemSize * seg(YFRAC, s);
+            gsap.set(el, { x, y: yIn + y });
+          });
+          gsap.set(title, {
+            opacity: gsap.utils.clamp(0, 1, (s - 0.3) / 0.3)
+          });
+        };
+
+        gsap.ticker.add(update);
+        update();
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: () => sectionTop() - vh + 3.25 * vh,
+            end: () => sectionTop() - vh + 4.25 * vh,
+            toggleActions: "play none none reverse"
+          }
+        });
+        tl.to(title, { y: 0, duration: 0.9, ease: "power3.out" }, 0)
+          .to(fade, { opacity: 1, duration: 0.9, ease: "power2.out", delay: 0.25 }, 0);
+
+        st.phoneCleanup = () => gsap.ticker.remove(update);
+      }
+
       function build() {
         if (REDUCED) return;
+
+        if (phoneBurst && window.matchMedia("(max-width: 860px)").matches) {
+          phoneBuild();
+          return;
+        }
 
         const fade = more ? [desc, more] : desc;
         gsap.set(fade, { opacity: 0, pointerEvents: "none" });
@@ -243,6 +357,7 @@ export default function BurstGallery({
     return () => {
       if (moreEl) moreEl.removeEventListener("click", onClickMore);
       st.timers.forEach((t) => clearTimeout(t));
+      if (st.phoneCleanup) st.phoneCleanup();
       ctx.revert();
       if (st.lenis) {
         gsap.ticker.remove(st.tick);

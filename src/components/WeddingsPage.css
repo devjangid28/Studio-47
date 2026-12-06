@@ -1,0 +1,97 @@
+/* ============================================================
+   WEDDINGS PAGE — PHONE-ONLY STYLES
+   Every rule is scoped with `body:has(#chap-reviews)` so it only
+   ever applies while the Weddings page is mounted (#chap-reviews
+   exists nowhere else). Desktop and the other pages are untouched.
+   All new styles live inside phone media queries.
+   ============================================================ */
+
+/* ---------- hero: sits above the pinned burst block ---------- */
+@media (max-width: 860px) {
+  body:has(#chap-reviews) .wed-hero {
+    z-index: 6;
+  }
+
+  /* body { overflow-x: hidden } computes to a scroll container (overflow-y:
+     auto) which breaks position: sticky in Chrome — use clip on this page
+     so the pinned burst block stays pinned. */
+  body:has(#chap-reviews) {
+    overflow-x: clip;
+  }
+}
+
+/* ---------- hero caption: centred (<=700px), bottom on wider ---------- */
+@media (max-width: 700px) {
+  body:has(#chap-reviews) .wed-content {
+    --head-band: 74px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: calc(var(--head-band) + 12px) 32px calc(var(--foot-band) + 2px);
+  }
+}
+
+@media (max-width: 640px) {
+  body:has(#chap-reviews) .wed-content {
+    --foot-band: 107px;
+  }
+}
+
+/* ---------- pinned burst block (phones) ---------- */
+@media (max-width: 860px) {
+  body:has(#chap-reviews) .burst-root .block-wrapper {
+    pointer-events: none;
+  }
+
+  body:has(#chap-reviews) .burst-root .gallery-abs {
+    width: 88vw !important;
+  }
+
+  body:has(#chap-reviews) .burst-root .gallery-grid {
+    column-gap: 2.22vw !important;
+    row-gap: 2.78vw !important;
+    transform-origin: 50% 50%;
+  }
+
+  body:has(#chap-reviews) .burst-root .content-desc {
+    width: 82vw !important;
+    font-size: 18px !important;
+    line-height: 1.55 !important;
+  }
+}
+
+/* ---------- photo pairs stack in one column (<=860px) ---------- */
+@media (max-width: 860px) {
+  body:has(#chap-reviews) .wed-editorial .cbreak,
+  body:has(#chap-reviews) .wed-editorial .duo-2,
+  body:has(#chap-reviews) .wed-editorial .drift-trio {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  body:has(#chap-reviews) .wed-editorial .cbreak > div,
+  body:has(#chap-reviews) .wed-editorial .duo-2 > div,
+  body:has(#chap-reviews) .wed-editorial .drift-trio > div {
+    grid-column: 1 / -1 !important;
+    margin: 0 !important;
+  }
+}
+
+/* ---------- no crop / no parallax (<=640px) ---------- */
+@media (max-width: 640px) {
+  body:has(#chap-reviews) .wed-editorial [data-para] {
+    height: auto !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+  }
+
+  body:has(#chap-reviews) .wed-editorial [data-para] img {
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    object-fit: contain;
+    transform: none !important;
+  }
+}

@@ -317,6 +317,77 @@ export default function Hero({ menuOpen, onSelect, onNavigate }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [menuOpen]);
 
+  /* Mark the page as home so html/body lock scroll on phones. */
+  useEffect(() => {
+    document.documentElement.classList.add("is-home");
+    document.body.classList.add("is-home");
+    return () => {
+      document.documentElement.classList.remove("is-home");
+      document.body.classList.remove("is-home");
+    };
+  }, []);
+
+  /* Phone auto-fit: shrink category words AND sub-links so they never
+     overflow the right edge (min 24px gutter). If a word still cannot
+     fit at its minimum size, reduce its row stagger by up to 50%. */
+  useEffect(() => {
+    const MIN_WORD = 20;
+    const MIN_SUB = 13;
+    const LIMIT = () => window.innerWidth - 24;
+    const fit = (el, minFs) => {
+      if (!el) return;
+      el.style.whiteSpace = "nowrap";
+      const row = el.closest(".idx-row");
+      let orig = null;
+      if (row && el.classList.contains("idx-name")) {
+        if (!row.dataset.stagOrig) {
+          row.dataset.stagOrig = String(parseFloat(getComputedStyle(row).marginLeft) || 0);
+        }
+        orig = parseFloat(row.dataset.stagOrig);
+        row.style.marginLeft = `${orig}px`;
+      }
+      let guard = 0;
+      while (guard++ < 80) {
+        if (el.getBoundingClientRect().right <= LIMIT() + 0.5) return;
+        const fs = parseFloat(getComputedStyle(el).fontSize);
+        if (fs <= minFs) break;
+        el.style.fontSize = `${fs - 1}px`;
+      }
+      if (row && orig !== null && el.getBoundingClientRect().right > LIMIT() + 0.5) {
+        let f = 0.95;
+        while (f >= 0.5) {
+          row.style.marginLeft = `${orig * f}px`;
+          if (el.getBoundingClientRect().right <= LIMIT() + 0.5) return;
+          f -= 0.05;
+        }
+      }
+    };
+    const apply = () => {
+      if (window.innerWidth > 820 && window.innerHeight > 480) return;
+      const root = navRef.current;
+      if (!root) return;
+      root.querySelectorAll(".idx-name").forEach((el) => fit(el, MIN_WORD));
+      root.querySelectorAll(".idx-story").forEach((el) => fit(el, MIN_SUB));
+    };
+    let raf = 0;
+    const run = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(apply);
+    };
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(run);
+    }
+    run();
+    const ro = new ResizeObserver(run);
+    ro.observe(document.documentElement);
+    window.addEventListener("orientationchange", run);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("orientationchange", run);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
   const enter = (i) => {
     hoverRef.current = true;
     if (leaveTimerRef.current) {

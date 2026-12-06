@@ -2,8 +2,14 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import BurstGallery from "./BurstGallery.jsx";
+import ChapterNav from "./ChapterNav.jsx";
+import "./gallery-mobile.css";
 
 gsap.registerPlugin(ScrollTrigger);
+
+if (typeof window !== "undefined") {
+  ScrollTrigger.config({ ignoreMobileResize: true });
+}
 
 const REDUCED =
   typeof window !== "undefined" &&
@@ -241,15 +247,14 @@ export default function CommercialPage({ onNavigate, onOpenLightbox }) {
             gsap.to(en.target, {
               opacity: 1,
               y: 0,
-              duration: 0.9,
-              ease: "power3.out",
-              delay: 0.08
+              duration: 1.0,
+              ease: "power3.out"
             });
             io.unobserve(en.target);
           }
         });
       },
-      { threshold: 0.15, rootMargin: "0px 0px -10% 0px" }
+      { threshold: 0.15, rootMargin: "0px 0px -15% 0px" }
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
@@ -261,20 +266,39 @@ export default function CommercialPage({ onNavigate, onOpenLightbox }) {
     if (!root || !img) return;
     if (REDUCED) return;
 
-    const tween = gsap.fromTo(
-      img,
-      { yPercent: -6 },
-      {
-        yPercent: 6,
-        ease: "none",
-        scrollTrigger: {
-          trigger: root,
-          start: "top top",
-          end: "bottom top",
-          scrub: true
+    let tween;
+    if (window.matchMedia("(max-width: 860px)").matches) {
+      const vh = window.innerHeight;
+      tween = gsap.fromTo(
+        img,
+        { y: 0 },
+        {
+          y: 0.116 * vh,
+          ease: "none",
+          scrollTrigger: {
+            trigger: root,
+            start: "top top",
+            end: () => "+=" + Math.round(window.innerHeight),
+            scrub: true
+          }
         }
-      }
-    );
+      );
+    } else {
+      tween = gsap.fromTo(
+        img,
+        { yPercent: -6 },
+        {
+          yPercent: 6,
+          ease: "none",
+          scrollTrigger: {
+            trigger: root,
+            start: "top top",
+            end: "bottom top",
+            scrub: true
+          }
+        }
+      );
+    }
 
     return () => {
       if (tween.scrollTrigger) tween.scrollTrigger.kill();
@@ -282,9 +306,38 @@ export default function CommercialPage({ onNavigate, onOpenLightbox }) {
     };
   }, []);
 
+  /* phone photo reveal: each [data-para] photo fades in once when its top
+     reaches 90% of the viewport height. No translate, no parallax. */
   useEffect(() => {
     const root = rootRef.current;
     if (!root || REDUCED) return;
+    if (!window.matchMedia("(max-width: 640px)").matches) return;
+    const imgs = Array.from(root.querySelectorAll("[data-para] img"));
+    if (!imgs.length) return;
+    gsap.set(imgs, { opacity: 0 });
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            gsap.to(en.target, {
+              opacity: 1,
+              duration: 0.6,
+              ease: "power2.out"
+            });
+            io.unobserve(en.target);
+          }
+        });
+      },
+      { threshold: 0.05, rootMargin: "0px 0px -10% 0px" }
+    );
+    imgs.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || REDUCED) return;
+    if (window.matchMedia("(max-width: 640px)").matches) return;
     const tweens = [];
     root.querySelectorAll("[data-para]").forEach((wrap) => {
       const img = wrap.querySelector("img");
@@ -383,6 +436,7 @@ export default function CommercialPage({ onNavigate, onOpenLightbox }) {
       imgIds={BURST_IDS}
       title="Selected work"
       desc="Every project is scoped and quoted on its own terms: usage, deliverables and timeline agreed up front, licensing written plainly."
+      phoneBurst
     />
 
     <nav className="wed-chap-rail" data-chap-rail aria-label="Chapters">
@@ -407,7 +461,7 @@ export default function CommercialPage({ onNavigate, onOpenLightbox }) {
 
     {PROJECTS.map((p) => (
       <section key={p.id}>
-        <section id={p.id} style={{ padding: "clamp(47px,8.5vh,105px) 28px", background: "#efede7" }}>
+        <section id={p.id} data-chapter={p.title} style={{ padding: "clamp(47px,8.5vh,105px) 28px", background: "#efede7" }}>
           <div style={{ maxWidth: 860, margin: "0 auto", textAlign: "center" }}>
             <h2
               className="lab"
@@ -543,6 +597,7 @@ export default function CommercialPage({ onNavigate, onOpenLightbox }) {
       </div>
     </section>
 
+    <ChapterNav />
     </>
   );
 }

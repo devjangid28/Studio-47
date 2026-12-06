@@ -3,6 +3,9 @@ import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
 import MenuOverlay from "./components/MenuOverlay.jsx";
 import Lightbox from "./components/Lightbox.jsx";
+import MobileDock from "./components/MobileDock.jsx";
+import MobileFooter from "./components/MobileFooter.jsx";
+import "./mobile.css";
 import WeddingsPage from "./components/WeddingsPage.jsx";
 import EngagementsPage from "./components/EngagementsPage.jsx";
 import CommercialPage from "./components/CommercialPage.jsx";
@@ -302,6 +305,18 @@ export default function App() {
           onNav={navLb}
         />
       )}
+
+      <MobileDock
+        view={view}
+        menuOpen={menuOpen}
+        onHome={() => navigateHome()}
+        onGallery={openGallery}
+        onPricing={goPricing}
+        onAbout={() => navigateHome("about")}
+        onInquire={goContact}
+        onStories={() => navigateHome("stories")}
+      />
+      <MobileFooter view={view} />
 
       <div className={`transition-overlay${overlay ? " is-on" : ""}`} aria-hidden="true" />
       <div className="grain" aria-hidden="true" />

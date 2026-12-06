@@ -2,8 +2,14 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import BurstGallery from "./BurstGallery.jsx";
+import ChapterNav from "./ChapterNav.jsx";
+import "./WeddingsPage.css";
 
 gsap.registerPlugin(ScrollTrigger);
+
+if (typeof window !== "undefined") {
+  ScrollTrigger.config({ ignoreMobileResize: true });
+}
 
 const REDUCED =
   typeof window !== "undefined" &&
@@ -112,15 +118,14 @@ export default function WeddingsPage({ onNavigate, onOpenLightbox }) {
             gsap.to(en.target, {
               opacity: 1,
               y: 0,
-              duration: 0.9,
-              ease: "power3.out",
-              delay: 0.08
+              duration: 1.0,
+              ease: "power3.out"
             });
             io.unobserve(en.target);
           }
         });
       },
-      { threshold: 0.15, rootMargin: "0px 0px -10% 0px" }
+      { threshold: 0.15, rootMargin: "0px 0px -15% 0px" }
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
@@ -132,20 +137,39 @@ export default function WeddingsPage({ onNavigate, onOpenLightbox }) {
     if (!root || !img) return;
     if (REDUCED) return;
 
-    const tween = gsap.fromTo(
-      img,
-      { yPercent: -6 },
-      {
-        yPercent: 6,
-        ease: "none",
-        scrollTrigger: {
-          trigger: root,
-          start: "top top",
-          end: "bottom top",
-          scrub: true
+    let tween;
+    if (window.matchMedia("(max-width: 860px)").matches) {
+      const vh = window.innerHeight;
+      tween = gsap.fromTo(
+        img,
+        { y: 0 },
+        {
+          y: 0.116 * vh,
+          ease: "none",
+          scrollTrigger: {
+            trigger: root,
+            start: "top top",
+            end: () => "+=" + Math.round(window.innerHeight),
+            scrub: true
+          }
         }
-      }
-    );
+      );
+    } else {
+      tween = gsap.fromTo(
+        img,
+        { yPercent: -6 },
+        {
+          yPercent: 6,
+          ease: "none",
+          scrollTrigger: {
+            trigger: root,
+            start: "top top",
+            end: "bottom top",
+            scrub: true
+          }
+        }
+      );
+    }
 
     return () => {
       if (tween.scrollTrigger) tween.scrollTrigger.kill();
@@ -153,9 +177,37 @@ export default function WeddingsPage({ onNavigate, onOpenLightbox }) {
     };
   }, []);
 
+  /* phone photo reveal: each [data-para] photo fades in once when its top
+     reaches 90% of the viewport height. No translate, no parallax. */
+  useEffect(() => {
+    if (REDUCED) return;
+    if (!window.matchMedia("(max-width: 640px)").matches) return;
+    const imgs = Array.from(document.querySelectorAll("[data-para] img"));
+    if (!imgs.length) return;
+    gsap.set(imgs, { opacity: 0 });
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            gsap.to(en.target, {
+              opacity: 1,
+              duration: 0.6,
+              ease: "power2.out"
+            });
+            io.unobserve(en.target);
+          }
+        });
+      },
+      { threshold: 0.05, rootMargin: "0px 0px -10% 0px" }
+    );
+    imgs.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
   /* data-para parallax (reference: image drifts inside clipped 4:5 frame) */
   useEffect(() => {
     if (REDUCED) return;
+    if (window.matchMedia("(max-width: 640px)").matches) return;
     const paras = Array.from(document.querySelectorAll("[data-para]:not(#chap-party-media *):not(#chap-reception *):not(#chap-unexpected *):not(#chap-finale *)"));
     if (!paras.length) return;
     const tweens = paras
@@ -280,8 +332,10 @@ export default function WeddingsPage({ onNavigate, onOpenLightbox }) {
         });
       });
 
-      /* inner parallax — only the img moves inside its clipped frame */
+      /* inner parallax — only the img moves inside its clipped frame.
+         Disabled on phones (photos reveal only, no parallax). */
       const setupPara = (scope, useScrollTrigger) => {
+        if (window.matchMedia("(max-width: 640px)").matches) return;
         scope.querySelectorAll("[data-para]").forEach((wrap) => {
           const img = wrap.querySelector("img");
           if (!img) return;
@@ -451,7 +505,7 @@ export default function WeddingsPage({ onNavigate, onOpenLightbox }) {
       </div>
     </section>
 
-    <BurstGallery />
+    <BurstGallery phoneBurst />
 
     <nav className="wed-chap-rail" data-chap-rail aria-label="Chapters">
       {[
@@ -477,7 +531,7 @@ export default function WeddingsPage({ onNavigate, onOpenLightbox }) {
       ))}
     </nav>
 
-    <section id="chap-day" style={{ padding: "clamp(47px,8.5vh,105px) 28px", background: "#efede7" }}>
+    <section id="chap-day" data-chapter="The day" style={{ padding: "clamp(47px,8.5vh,105px) 28px", background: "#efede7" }}>
       <div style={{ maxWidth: 860, margin: "0 auto", textAlign: "center" }}>
         <h2
           className="lab"
@@ -618,6 +672,7 @@ export default function WeddingsPage({ onNavigate, onOpenLightbox }) {
 
     <section
       id="chap-portraits"
+      data-chapter="Portraits"
       style={{ padding: "clamp(47px,8.5vh,105px) 28px", background: "#efede7" }}
     >
       <div style={{ maxWidth: 860, margin: "0 auto", textAlign: "center" }}>
@@ -930,6 +985,7 @@ export default function WeddingsPage({ onNavigate, onOpenLightbox }) {
 
     <section
       id="chap-party"
+      data-chapter="The party"
       style={{ padding: "clamp(47px,8.5vh,105px) 28px", background: "#efede7" }}
     >
       <div style={{ maxWidth: 860, margin: "0 auto", textAlign: "center" }}>
@@ -1392,7 +1448,7 @@ export default function WeddingsPage({ onNavigate, onOpenLightbox }) {
       </div>
     </section>
 
-    <section id="chap-reviews" style={{ padding: "clamp(60px,10vh,130px) clamp(24px,4vw,64px)", borderTop: "1px solid rgba(36,26,16,0.14)", background: "#efede7" }}>
+    <section id="chap-reviews" data-chapter="Reviews" style={{ padding: "clamp(60px,10vh,130px) clamp(24px,4vw,64px)", borderTop: "1px solid rgba(36,26,16,0.14)", background: "#efede7" }}>
       <div style={{ maxWidth: 1360, margin: "0 auto" }}>
         <div
           className="lab"
@@ -1441,6 +1497,7 @@ Beyond that, his work speaks for itself; timeless, evocative, and full of feelin
       </div>
     </section>
 
+    <ChapterNav />
     </>
   );
 }

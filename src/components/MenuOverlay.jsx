@@ -340,6 +340,18 @@ export default function MenuOverlay({
     const row = btn.closest(".mrow");
     if (!row) return;
     const willOpen = !row.classList.contains("macc-open");
+    const root = rootRef.current;
+    if (root) {
+      root.querySelectorAll(".mrow.macc-open").forEach((r) => {
+        if (r === row) return;
+        r.classList.remove("macc-open");
+        const b = r.querySelector("[data-mplus]");
+        if (b) {
+          b.classList.remove("open");
+          b.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
     row.classList.toggle("macc-open", willOpen);
     btn.classList.toggle("open", willOpen);
     btn.setAttribute("aria-expanded", String(willOpen));
@@ -455,8 +467,9 @@ export default function MenuOverlay({
     { num: "05", label: "Inquire", href: "/contact", cta: true },
     { num: "06", label: "Pricing", href: "/pricing", cta: false },
     { num: "07", label: "About", href: "#about", cta: false },
-    { num: "08", label: "Galleries", href: "#galleries", cta: false, galleries: true },
-    { num: "09", label: "Studio 47", href: null, cta: false }
+    { num: "08", label: "Sign in", href: "#signin", cta: false, signin: true },
+    { num: "09", label: "Family", href: null, cta: false },
+    { num: "10", label: "Editorial Exchange", href: "#stories", cta: false }
   ];
 
   return (
@@ -616,7 +629,7 @@ export default function MenuOverlay({
                     e.preventDefault();
                     if (l.href === "/contact") onInquire();
                     else if (l.href === "/pricing") onNavigate("pricing");
-                    else if (l.galleries) onSelect(CATEGORIES[0].key);
+                    else if (l.signin) return;
                     else if (l.href === "#about") onNavigate("about");
                     else goSection(e, l.href.slice(1));
                   }}

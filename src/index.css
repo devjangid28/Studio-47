@@ -50,7 +50,7 @@ body {
   color: var(--ink);
   font-family: var(--font-label);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 a {
@@ -2792,19 +2792,17 @@ html.lenis body {
    ============================================================ */
 
 .scene-wrapper {
-  --lab-quiet: 10px;
   --red-hover: #c8362d;
-  --card-w: min(350px, 62vw);
-  --card-h: calc(var(--card-w) * 1.2);
   background: rgb(14, 14, 14);
   color: rgb(244, 239, 228);
   font-family: "Hanken Grotesk", sans-serif;
+  overflow-x: clip;
 }
 
 .scene-wrapper .lab {
   font-family: "Hanken Grotesk", sans-serif;
   font-weight: 400;
-  font-size: var(--lab-quiet);
+  font-size: 10px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -2813,39 +2811,45 @@ html.lenis body {
   font-family: goldenbook, Italiana, Cormorant, serif;
   font-weight: 300;
   text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 
 .scene-wrapper .scene {
-  perspective: 900px;
   position: relative;
   height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  overflow: hidden;
+  perspective: 900px;
   cursor: pointer;
 }
 
 .scene-wrapper .scene__title {
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 10;
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  font-size: 24px;
+  pointer-events: none;
+  will-change: transform;
 }
 
 .scene-wrapper .scene__title a {
   display: block;
+  pointer-events: auto;
 }
 
 .scene-wrapper .scene__kicker {
   display: block;
+  margin-bottom: 14px;
   color: rgb(154, 146, 132);
-  margin-bottom: 16px;
 }
 
 .scene-wrapper .scene__text {
   display: inline-block;
-  font-size: clamp(36px, 6.6vw, 100px);
+  font-size: 36px;
   line-height: 1.05;
   color: rgb(244, 239, 228);
   transition: color 0.35s;
@@ -2857,20 +2861,18 @@ html.lenis body {
 
 .scene-wrapper .scene__text .char {
   display: inline-block;
-  transform-style: preserve-3d;
-  transform-origin: 50% 0;
 }
 
 .scene-wrapper .carousel {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: var(--card-w);
-  height: var(--card-h);
-  margin: calc(var(--card-h) / -2) 0 0 calc(var(--card-w) / -2);
+  width: 62vw;
+  aspect-ratio: 5 / 6;
+  margin-left: -31vw;
+  margin-top: calc(62vw * -0.6);
   transform-style: preserve-3d;
   will-change: transform;
-  transform: translateZ(-550px);
 }
 
 .scene-wrapper .carousel__cell {
@@ -2880,73 +2882,88 @@ html.lenis body {
 }
 
 .scene-wrapper .card {
+  position: relative;
   width: 100%;
   height: 100%;
-  position: relative;
+  border-radius: 0;
   transform-style: preserve-3d;
 }
 
 .scene-wrapper .card__face {
   position: absolute;
   inset: 0;
+  border-radius: 0;
   backface-visibility: hidden;
-  background: rgb(26, 23, 19) var(--img) var(--pos, center) / cover;
-  border-radius: 5px;
+  background: rgb(24, 22, 18);
+  overflow: hidden;
 }
 
 .scene-wrapper .card__face--back {
   transform: rotateY(180deg);
+  background: rgb(20, 18, 15);
 }
 
 .scene-wrapper .ed-card-img {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: var(--pos, center);
-  border-radius: 5px;
+  object-position: center;
   backface-visibility: hidden;
 }
 
-.scene-wrapper .scene-grid {
-  display: none;
+@media (min-width: 821px) {
+  .scene-wrapper .scene__text {
+    font-size: clamp(48px, 6.4vw, 104px);
+  }
+
+  .scene-wrapper .scene__kicker {
+    margin-bottom: 22px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .scene-wrapper .scene {
     height: auto;
-    flex-direction: column;
-    padding: 12vh 24px;
+    min-height: 100vh;
+    padding: 14vh 24px 16vh;
     cursor: default;
   }
 
   .scene-wrapper .scene__title {
-    position: static;
+    position: relative;
+    inset: auto;
+    margin-bottom: 7vh;
+    pointer-events: auto;
     transform: none !important;
   }
 
-  .scene-wrapper .scene__text,
-  .scene-wrapper .scene__kicker {
+  .scene-wrapper .scene__kicker,
+  .scene-wrapper .scene__text .char {
     opacity: 1 !important;
   }
 
   .scene-wrapper .carousel {
-    display: none;
-  }
-
-  .scene-wrapper .scene-grid {
+    position: static;
+    width: 100%;
+    aspect-ratio: auto;
+    margin: 0;
+    transform: none !important;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 44px 14px;
-    margin-top: 44px;
+    gap: 18px 12px;
   }
 
-  .scene-wrapper .scene-grid img {
-    width: 100%;
+  .scene-wrapper .carousel__cell {
+    position: relative;
+    inset: auto;
+    transform: none !important;
+  }
+
+  .scene-wrapper .card {
+    height: auto;
     aspect-ratio: 5 / 6;
-    object-fit: cover;
-    border-radius: 5px;
+    transform: none !important;
+    filter: none !important;
   }
 }
 

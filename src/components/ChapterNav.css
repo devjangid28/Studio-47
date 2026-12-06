@@ -1,0 +1,240 @@
+/* ============================================================
+   CHAPTER NAV — PILL + BOTTOM SHEET (phones only)
+   Own stylesheet for the ChapterNav component. Not scoped to any
+   page selector: it applies on every page where ChapterNav is
+   mounted (Weddings, Engagements, Commercial). Base rules hide the
+   chrome outside the phone media query; the real styles live only
+   inside @media (max-width: 860px). Desktop never renders it (the
+   component returns null) and never shows it (display:none).
+   ============================================================ */
+
+.chapnav-pill,
+.chapnav-sheet,
+.chapnav-scrim,
+[data-chapnav-scrim],
+[data-chapnav-sheet] {
+  display: none !important;
+}
+
+@media (max-width: 860px) {
+  .chapnav-pill {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    bottom: calc(var(--dock-bottom, 10px) + var(--dock-h, 72px) + 12px + env(safe-area-inset-bottom));
+    z-index: 95;
+    display: flex !important;
+    align-items: center;
+    gap: 14px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: rgba(214, 210, 200, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.18);
+    font-family: var(--font-label);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #3a3328;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .chapnav-pill.on {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .chapnav-pill {
+    max-width: calc(100vw - 40px);
+  }
+
+  .chapnav-pill-txt {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .chapnav-pill-txt--long {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+  }
+
+  .chapnav-pill.off {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%) translateY(16px);
+  }
+
+  .chapnav-chev {
+    display: inline-flex;
+    align-items: center;
+    color: #9a8f7c;
+  }
+
+  .chapnav-chev svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.6;
+  }
+
+  .chapnav-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: block !important;
+    background: rgba(10, 8, 6, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .chapnav-scrim.on {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .chapnav-sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 121;
+    display: block !important;
+    background: #fdfcfa;
+    border-radius: 24px 24px 0 0;
+    padding: 12px 34px calc(24px + env(safe-area-inset-bottom));
+    max-height: 80dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    visibility: hidden;
+    transform: translateY(100%);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, visibility 0s linear 0.5s;
+  }
+
+  .chapnav-sheet::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  .chapnav-sheet.on {
+    visibility: visible;
+    transform: translateY(0);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  }
+
+  .chapnav-handle {
+    width: 36px;
+    height: 4px;
+    margin: 0 auto 8px;
+    border-radius: 2px;
+    background: #d3d0c9;
+    flex: none;
+  }
+
+  .chapnav-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 22px;
+    padding-bottom: 2px;
+  }
+
+  .chapnav-title {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #9a8f7c;
+  }
+
+  .chapnav-close {
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #1b1b1b;
+    transition: color 0.25s ease;
+  }
+
+  .chapnav-close:active {
+    color: var(--red-lift-hover, #c01f34);
+  }
+
+  .chapnav-row {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 65px;
+    min-height: 65px;
+    border-bottom: 1px solid rgba(36, 26, 16, 0.14);
+    text-align: left;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .chapnav-row:last-child {
+    border-bottom: 0;
+  }
+
+  .chapnav-num {
+    flex: none;
+    width: 38px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: #9a8f7c;
+  }
+
+  .chapnav-name {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 7.4vw, 30px);
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: #241a10;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.2s ease;
+  }
+
+  .chapnav-name--long {
+    font-size: 16px;
+    letter-spacing: 0.03em;
+  }
+
+  .chapnav-row.current .chapnav-num,
+  .chapnav-row.current .chapnav-name {
+    color: var(--red-lift, #ab182c);
+  }
+
+  .chapnav-row:active .chapnav-name {
+    color: var(--red-lift-hover, #c01f34);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chapnav-pill {
+      transition: opacity 0.15s ease !important;
+      transform: translateX(-50%) !important;
+    }
+
+    .chapnav-scrim,
+    .chapnav-sheet {
+      transition: opacity 0.15s ease !important;
+    }
+
+    .chapnav-sheet {
+      transform: none !important;
+    }
+  }
+}
