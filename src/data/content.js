@@ -1,5 +1,5 @@
 // =====================================================================
-//  KRISHNA PHOTOGRAPHY — CONTENT FILE
+//  STUDIO 47 — CONTENT FILE
 //  This is the only file you need to edit to add photos, categories,
 //  stories or links. Everything else reads from here.
 //
@@ -113,13 +113,13 @@ export function full(id) {
 }
 
 export const SITE = {
-  name: "Krishna",
-  nameFull: "Krishna Photography",
+  name: "Studio 47",
+  nameFull: "Studio 47",
   tagline: "Wedding · engagement · commercial · editorial",
   location: "Kolkata · New Delhi",
   sub: "Available worldwide",
-  email: "hello@krishnaphotography.in",
-  instagram: "https://instagram.com/krishnaphotography",
+  email: "hello@studio47.in",
+  instagram: "https://instagram.com/studio47",
   award: "Awwwards Honorable Mention, 2026"
 };
 

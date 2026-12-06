@@ -2,8 +2,8 @@ import { useEffect, useRef } from "react";
 
 const CONTENT = {
   terms: [
-    "These terms govern your use of the Krishna Photography website and services.",
-    "All photographs remain the property of Krishna Photography or the relevant client and may not be reproduced, edited or resold without written permission.",
+    "These terms govern your use of the Studio 47 website and services.",
+    "All photographs remain the property of Studio 47 or the relevant client and may not be reproduced, edited or resold without written permission.",
     "Session and event bookings are confirmed upon payment of the retainer. The retainer is non-refundable but is transferable to a new date with at least 14 days notice.",
     "Deliveries are provided digitally via private online gallery. Physical products are shipped with tracking once fully paid."
   ],
@@ -11,7 +11,7 @@ const CONTENT = {
     "We only collect the information you give us through the contact form: name, email, event date and message.",
     "Your details are used solely to respond to your inquiry and prepare a quote. We never sell or share your data with third parties.",
     "This site does not use advertising trackers. Basic, privacy-friendly analytics may be used to improve performance.",
-    "You may request deletion of your data at any time by emailing hello@krishnaphotography.in."
+    "You may request deletion of your data at any time by emailing hello@studio47.in."
   ]
 };
 

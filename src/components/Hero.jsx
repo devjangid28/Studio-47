@@ -383,7 +383,7 @@ export default function Hero({ menuOpen, onSelect, onNavigate }) {
 
       <main className="idx-main">
         <h1 className="sr">
-          {CATEGORIES.map((c) => c.label).join(", ")} photography by Krishna
+          {CATEGORIES.map((c) => c.label).join(", ")} photography by Studio 47
         </h1>
 
         <nav className="stag-left" data-idx aria-label="Categories" ref={navRef}>

@@ -10,11 +10,11 @@ export default function About() {
 
       <div className="about-grid">
         <div className="about-img">
-          <img src={thumb("about-01")} alt="Krishna behind the camera" loading="lazy" decoding="async" />
+          <img src={thumb("about-01")} alt="Studio 47 behind the camera" loading="lazy" decoding="async" />
         </div>
         <div className="about-body">
           <p>
-            I am Krishna — a documentary-leaning photographer working between Kolkata and
+            I am Studio 47 — a documentary-leaning photographer working between Kolkata and
             New Delhi. I shoot weddings, engagements, commercial work and editorial
             stories, always looking for the honest in-between moments rather than the
             posed ones.

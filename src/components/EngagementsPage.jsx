@@ -630,7 +630,7 @@ export default function EngagementsPage({ onNavigate, onOpenLightbox }) {
     >
       <div data-rise style={{ width: "min(64vh, 100%)", maxWidth: 720, margin: "0 auto" }}>
         <Para
-          id="ethanw-february-08-2026-191"
+          id="studio47-february-08-2026-191"
           w={1500}
           alt="A pale marble stairwell with a bronze figure on its plinth, a woman in white on the landing and her partner on the steps above"
           attrs={{ width: "3072", height: "3840" }}

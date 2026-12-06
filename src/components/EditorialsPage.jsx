@@ -193,7 +193,7 @@ export default function EditorialsPage() {
           Editorials
         </h1>
         <p className="ed-lede" data-hero-rise>
-          Fashion, concept and campaign photography by Ethan W, shot in
+          Fashion, concept and campaign photography by Studio 47, shot in
           Washington DC and New York with a film-inspired, editorial eye.
           Scroll to turn each series, or open one to see the frames.
         </p>

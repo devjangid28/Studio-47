@@ -18,7 +18,7 @@ const HERO_PHOTO = IMG("about", "profile-photo", 1100);
 const SEE_FIG = {
   src: IMG("about", "overlooking-mountain", 1000),
   ratio: "3 / 4",
-  alt: "Ethan sitting on a rock beside a dog, looking out over a snowy valley in Svalbard",
+  alt: "Studio 47 sitting on a rock beside a dog, looking out over a snowy valley in Svalbard",
   caption: `The valley kept going past anything I could hold, with Jill's dog Kampi steady on the rock beside me. I don't cry at views. I did at this one.`,
   meta: `78°11'35.2"N, 15°35'20.0"E · Outside Longyearbyen, Svalbard`
 };
@@ -42,7 +42,7 @@ const BLOCKS = [
     fig: {
       src: IMG("about", "profile-photo", 900),
       ratio: "4 / 5",
-      alt: "Portrait of Ethan Wong"
+      alt: "Portrait of Studio 47"
     },
     body: [
       { text: "Part of what you are hiring is this: I photograph and I write software, so one person shaped every piece of it, the photographs and the site that carries them. That is why no two sections here look quite alike; each one is built for whoever came looking for that particular thing. Some of what this industry treats as normal, the hidden prices, the slow replies, the friction that never had to be there, I would rather remove than explain, which is what " },
@@ -87,7 +87,7 @@ const BLOCKS = [
     fig: {
       src: IMG("about", "heart-surgery", 1200),
       ratio: "4 / 3",
-      alt: "Ethan and his husband Joel smiling beside a large red heart-shaped pillow covered in handwritten signatures",
+      alt: "Studio 47 and his husband Joel smiling beside a large red heart-shaped pillow covered in handwritten signatures",
       caption: "They give you a pillow to hold against your chest when you cough. Mine came covered in signatures. That's my husband Joel beside me.",
       meta: "May 2024"
     },
@@ -747,20 +747,20 @@ export default function AboutPage({ onOpenLightbox, onNavigate }) {
     <div className="ab-page" ref={rootRef}>
       <main>
         <section className="ab-hero">
-          <div className="lab ab-hero-kicker">Ethan W Photography · Washington DC · New York</div>
+          <div className="lab ab-hero-kicker">Studio 47 Photography · Washington DC · New York</div>
           <h1 className="disp ab-hero-word" data-fit>
             About
           </h1>
           <img
             className="ab-hero-photo"
             src={HERO_PHOTO}
-            alt="Portrait of Ethan Wong"
+            alt="Portrait of Studio 47"
             fetchPriority="high"
             decoding="async"
           />
           <div className="ab-hero-foot">
-            <div className="ab-hero-sig" aria-label="By Ethan Wong">
-              by Ethan Wong
+            <div className="ab-hero-sig" aria-label="By Studio 47">
+              by Studio 47
             </div>
             <p className="ab-preface">Long before any of these photographs, I was just a kid learning to look.</p>
           </div>

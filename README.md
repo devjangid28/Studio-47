@@ -1,7 +1,7 @@
-# Krishna Photography
+# Studio 47
 
-Single-page portfolio for Krishna Photography, built with React + Vite.
-The design mirrors the referenced Ethan W-style site: dark warm palette,
+Single-page portfolio for Studio 47, built with React + Vite.
+The design mirrors the referenced Studio 47-style site: dark warm palette,
 serif display type, cycling category showcase, full-screen menu with grid
 previews, gallery filters, and a lightbox.
 

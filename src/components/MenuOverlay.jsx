@@ -67,7 +67,7 @@ function rowItems(cat) {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Menu overlay — faithful recreation of the Ethan W-style menu.      */
+/*  Menu overlay — faithful recreation of the Studio 47-style menu.      */
 /* ------------------------------------------------------------------ */
 export default function MenuOverlay({
   open,
@@ -455,7 +455,7 @@ export default function MenuOverlay({
     { num: "06", label: "Pricing", href: "#pricing", cta: false },
     { num: "07", label: "About", href: "#about", cta: false },
     { num: "08", label: "Galleries", href: "#galleries", cta: false, galleries: true },
-    { num: "09", label: "Krishna", href: null, cta: false }
+    { num: "09", label: "Studio 47", href: null, cta: false }
   ];
 
   return (

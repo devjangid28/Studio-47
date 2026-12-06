@@ -37,7 +37,7 @@ export default function Header({ onOpenMenu, onNavigate, activeSection }) {
           </a>
         ))}
         <a
-          href="https://app.krishnaphotography.in/login"
+          href="https://app.studio47.in/login"
           rel="nofollow"
           className="lab h-link h-login h-login--desk"
         >
@@ -55,7 +55,7 @@ export default function Header({ onOpenMenu, onNavigate, activeSection }) {
           </span>
         </a>
         <a
-          href="https://app.krishnaphotography.in/login"
+          href="https://app.studio47.in/login"
           rel="nofollow"
           className="lab h-login h-login--phone"
         >
